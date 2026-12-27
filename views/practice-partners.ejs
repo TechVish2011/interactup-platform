@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container">
+  <div class="eyebrow">Peer practice</div><h1>Practice Partners</h1>
+  <p class="muted">Match with members who choose the same goal and availability window. Availability windows use India Standard Time. Matching shares your display name and selections, not your email.</p>
+  <div class="grid2">
+    <section class="card"><h2><%= profile?'Update your matching preferences':'Opt in to matching' %></h2>
+      <form method="post" action="/practice-partners/profile">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field"><label for="partnerGoal">Goal</label><select id="partnerGoal" name="goal" required><option value="">Choose a goal</option><% goals.forEach(goal=>{ %><option <%= profile?.goal===goal?'selected':'' %>><%= goal %></option><% }); %></select></div>
+        <div class="field"><label for="partnerSlot">Availability (IST)</label><select id="partnerSlot" name="availability" required><option value="">Choose availability</option><% slots.forEach(slot=>{ %><option <%= profile?.availability===slot?'selected':'' %>><%= slot %></option><% }); %></select></div>
+        <button class="btn btn-primary" type="submit"><%= profile?'Update preferences':'Opt in' %></button>
+      </form>
+      <% if(profile){ %><form method="post" action="/practice-partners/opt-out" class="partner-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost" type="submit">Turn matching off</button></form><% } %>
+    </section>
+    <section class="card"><h2>Invite a reviewer</h2>
+      <p>A review invitation shares your display name first. If accepted, the reviewer can read the saved transcript and duration. Share only transcripts you’re comfortable disclosing.</p>
+      <% if(!profile){ %><p>Opt in to see potential reviewers.</p>
+      <% }else if(!matches.length){ %><p>No matching members yet. Try another availability window or check back later.</p>
+      <% }else if(!sessions.length){ %><p>Save a session with a transcript in the <a href="/speaker-booth">Speaker Booth</a> first.</p>
+      <% }else{ %><form method="post" action="/practice-partners/share">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field"><label for="partnerReviewer">Reviewer</label><select id="partnerReviewer" name="reviewer" required><option value="">Choose a match</option><% matches.forEach(match=>{ %><option value="<%= match.id %>"><%= match.name %> · <%= match.goal %> · <%= match.availability %></option><% }); %></select></div>
+        <div class="field"><label for="partnerSession">Saved rehearsal</label><select id="partnerSession" name="session" required><option value="">Choose a rehearsal</option><% sessions.forEach(session=>{ %><option value="<%= session.id %>"><%= session.topic %> · <%= session.created_at %></option><% }); %></select></div>
+        <button class="btn btn-primary" type="submit">Send private invite</button>
+      </form><% } %>
+    </section>
+  </div>
+  <section class="card partner-form"><h2>Review inbox</h2>
+    <% if(!reviews.length){ %><p class="muted">Sent and received invitations will appear here.</p><% } %>
+    <% reviews.forEach(review=>{ const outgoing=review.owner_id===user.id; %><div class="action-row">
+      <div><strong><%= outgoing?'Sent to '+review.reviewer_name:'Received from '+review.owner_name %></strong> · <span class="badge"><%= review.status %></span><% if(review.feedback_at){ %> · Feedback available<% } %></div>
+      <a class="btn btn-ghost btn-sm" href="/practice-partners/review/<%= review.id %>">Open review</a>
+    </div><% }); %>
+  </section>
+</div></section>
+<%- include('partials/foot') %>

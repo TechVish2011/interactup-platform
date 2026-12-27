@@ -17,8 +17,8 @@ function securityHeaders(req,res,next){
   if(process.env.NODE_ENV==='production' && req.secure) res.setHeader('Strict-Transport-Security','max-age=31536000');
   next();
 }
-function attachUser(req,res,next){
-  req.user = userForToken(req.cookies.iu_session);
+async function attachUser(req,res,next){
+  req.user = (await userForToken(req.cookies.iu_session));
   if(!req.cookies.iu_csrf){
     const t = crypto.randomBytes(24).toString('hex');
     const secure = process.env.NODE_ENV==='production' ? '; Secure' : '';

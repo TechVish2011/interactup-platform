@@ -18,8 +18,9 @@
 %>
 <aside class="sidebar" aria-label="Dashboard">
 <div class="avatar avatar-lg" aria-hidden="true"><%= (user.name||'?').charAt(0).toUpperCase() %></div>
-<h2 style="color:#fff;font-size:1.25rem;margin:10px 0 2px"><%= user.name %></h2>
-<p class="small" style="color:#C9CDD1;margin-bottom:6px"><%= user.college||user.email %></p>
+<h2 class="sidebar-name"><%= user.name %></h2>
+<p class="small sidebar-affiliation"><%= user.college||user.email %></p>
+<a href="/account-tools">My Account</a>
 <span class="badge"><%= cur.n %></span>
 <nav class="side-nav" aria-label="Dashboard sections">
 <a href="/dashboard" class="active">Overview</a><a href="#tasks">Tasks</a><a href="#ledger">Points history</a><a href="#profile">Profile &amp; security</a>
@@ -34,7 +35,7 @@
     <p class="eyebrow" style="margin-bottom:6px"><%= greet %></p>
     <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:10px">Welcome back, <%= user.name.split(' ')[0] %></h1>
     <div class="level-row"><span><b><%= cur.n %></b> · <%= pts %> pts</span><span class="muted small"><%= nxt ? (nxt.at-pts)+' pts to '+nxt.n : 'Top level reached' %></span></div>
-    <div class="progress" role="progressbar" aria-valuenow="<%= pct %>" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to next level"><div style="width:<%= pct %>%"></div></div>
+    <progress class="level-progress" value="<%= pct %>" max="100" aria-label="Progress to next level"><%= pct %>%</progress>
   </div>
 </section>
 <section class="next-actions" aria-label="Recommended next steps">

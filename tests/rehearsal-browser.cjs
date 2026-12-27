@@ -1,0 +1,68 @@
+// Run with PLAYWRIGHT_MODULE pointing at an installed Playwright package.
+const assert = require('node:assert/strict');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const app = require('../server');
+
+(async()=>{
+  const server = app.listen(0,'127.0.0.1');
+  let browser;
+  try {
+    await new Promise(resolve=>server.once('listening',resolve));
+    browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL || 'msedge',headless:true});
+    const page=await browser.newPage({colorScheme:'dark'});
+    await page.addInitScript(()=>localStorage.setItem('iu_welcome_motion_v1','1'));
+    const errors=[];
+    page.on('pageerror', error=>errors.push(error.message));
+    const base=`http://127.0.0.1:${server.address().port}`;
+    await page.goto(base+'/learning-tracks');
+    await page.locator('#trackList input').first().check();
+    await page.locator('#star-0').fill('Campus presentation');
+    await page.locator('#debate-0').fill('Schools should teach public speaking');
+    await page.locator('#pitch-0').fill('New club organizers');
+    await page.locator('#trackList section').filter({hasText:'Meeting facilitation track'}).locator('input').first().check();
+    await page.reload();
+    assert.equal(await page.locator('#trackList input').first().isChecked(),true);
+    assert.equal(await page.locator('#star-0').inputValue(),'Campus presentation');
+    assert.equal(await page.locator('#debate-0').inputValue(),'Schools should teach public speaking');
+    assert.equal(await page.locator('#pitch-0').inputValue(),'New club organizers');
+    assert.equal(await page.locator('#trackList section').filter({hasText:'Meeting facilitation track'}).locator('input').first().isChecked(),true);
+    await page.locator('#builderList section').filter({hasText:'STAR interview answer'}).getByRole('link',{name:'Rehearse'}).click();
+    assert.match(await page.locator('#boothTopic').innerText(),/Situation, Task/);
+    await page.evaluate(()=>{ window.SpeechRecognition=undefined; window.webkitSpeechRecognition=undefined; });
+    await page.clock.install();
+    await page.clock.runFor(1900);
+    await page.locator('#boothDuration').selectOption('15');
+    await page.locator('#boothTime').click();
+    await page.keyboard.press('Alt+s');
+    await page.clock.runFor(15000);
+    await page.locator('#boothTranscript').fill('um today um we practice speaking');
+    await page.locator('#takeReview summary').click();
+    assert.equal(await page.locator('#takeFillers mark').count(),2);
+    assert.match(await page.locator('#takeMetrics').innerText(),/24 estimated/);
+    await page.locator('#takeClarity').selectOption('Strong');
+    await page.locator('#takeNote').fill('Pause before the example.');
+    await page.locator('#saveTake').click();
+    await page.locator('#boothStart').click();
+    await page.clock.runFor(15000);
+    await page.locator('#boothTranscript').fill('today we practice speaking');
+    await page.locator('#saveTake').click();
+    assert.match(await page.locator('#takeDetailsA').innerText(),/16 WPM/);
+    assert.match(await page.locator('#takeDetailsB').innerText(),/24 WPM.*Clarity: Strong.*Pause before/s);
+    await page.goto(base+'/practice-progress');
+    await page.locator('#weeklyGoal').fill('5');
+    await page.getByRole('button',{name:'Save target'}).click();
+    assert.match(await page.locator('#practiceSummary').innerText(),/2 of 5/);
+    assert.match(await page.locator('#calendarCount').innerText(),/2 saved takes/);
+    await page.reload();
+    assert.equal(await page.locator('#weeklyGoal').inputValue(),'5');
+    const downloadPromise=page.waitForEvent('download');
+    await page.locator('#exportPractice').click();
+    const download=await downloadPromise;
+    const contents=JSON.parse(require('node:fs').readFileSync(await download.path(),'utf8'));
+    assert.equal(contents.weeklyGoal,5);
+    assert.equal(contents.takes.length,2);
+    assert.equal(contents.drafts.pitch[0],'New club organizers');
+    assert.deepEqual(errors,[]);
+    console.log('PASS — tracks, builder persistence, drill handoff, hotkey, filler analysis, ratings, reflection, and comparison');
+  } finally { await browser?.close(); server.close(); }
+})().catch(error=>{ console.error(error); process.exitCode=1; });

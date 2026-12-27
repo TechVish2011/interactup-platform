@@ -1,0 +1,34 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container">
+  <p><a href="/practice-partners">← Review inbox</a></p>
+  <h1>Private rehearsal review</h1>
+  <p><strong><%= review.owner_name %></strong> invited <strong><%= review.reviewer_name %></strong> · <span class="badge"><%= review.status %></span></p>
+  <% if(!mine&&review.status==='pending'){ %>
+  <div class="card"><p>Accept to view the rehearsal transcript and leave private feedback, or decline without opening the transcript.</p>
+    <form method="post" action="/practice-partners/review/<%= review.id %>/decision">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="btn btn-primary" type="submit" name="decision" value="accepted">Accept review</button>
+      <button class="btn btn-ghost" type="submit" name="decision" value="declined">Decline</button>
+    </form>
+  </div><% } %>
+  <% if(review.status==='accepted'){ %><details class="card partner-form"><summary>Report this review</summary><form method="post" action="/practice-partners/review/<%= review.id %>/report">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"><label for="reportReason">Reason for the report</label><textarea name="reason" id="reportReason" minlength="10" maxlength="600" required></textarea><button type="submit" class="btn btn-ghost">Send to moderators</button>
+  </form></details><% } %>
+  <% if(mine||review.status==='accepted'){ %>
+  <div class="grid2">
+    <section class="card"><h2><%= review.topic %></h2><p><%= review.duration_sec %> seconds</p><div class="transcript"><%= review.transcript %></div>
+      <% if(mine&&review.status!=='revoked'){ %><form class="partner-form" method="post" action="/practice-partners/review/<%= review.id %>/revoke"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost" type="submit">Revoke reviewer access</button></form><% } %>
+    </section>
+    <section class="card"><h2>Feedback</h2>
+      <% if(review.feedback_at){ %><p>Clarity: <%= review.clarity %>/5 · Structure: <%= review.structure %>/5 · Delivery: <%= review.delivery %>/5</p><h3>What worked</h3><p><%= review.strength %></p><h3>What to try next</h3><p><%= review.improvement %></p><% }else{ %><p class="muted">No feedback yet.</p><% } %>
+      <% if(!mine && review.status==='accepted'){ %><form method="post" action="/practice-partners/review/<%= review.id %>/feedback">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% ['clarity','structure','delivery'].forEach(key=>{ %><div class="field"><label for="review-<%= key %>"><%= key[0].toUpperCase()+key.slice(1) %> (1–5)</label><input type="number" min="1" max="5" required id="review-<%= key %>" name="<%= key %>" value="<%= review[key]||'' %>"></div><% }); %>
+        <div class="field"><label for="reviewStrength">What worked?</label><textarea id="reviewStrength" name="strength" maxlength="1000" required><%= review.strength||'' %></textarea></div>
+        <div class="field"><label for="reviewImprovement">What should they try next?</label><textarea id="reviewImprovement" name="improvement" maxlength="1000" required><%= review.improvement||'' %></textarea></div>
+        <button class="btn btn-primary" type="submit">Save private feedback</button>
+      </form><% } %>
+    </section>
+  </div><% } %>
+</div></section>
+<%- include('partials/foot') %>

@@ -1,0 +1,13 @@
+node_modules/
+.git/
+.vercel/
+.env
+.env.*
+data/
+docs/
+tests/
+public/media/interactup-captioned.mp4
+public/media/interactup-explainer.mp4
+public/media/interactup-explainer-voiceover.mp4
+public/media/interactup-en.vtt
+public/media/interactup-poster.jpg

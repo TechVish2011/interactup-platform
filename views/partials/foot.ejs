@@ -11,12 +11,12 @@
       <div><h4>Compete &amp; Practice</h4><a href="/speaker-booth">Speaker Booth</a><a href="/streak-arena">Streak Arena</a><a href="/certificates">Verify Certificate</a><a href="/contact">Contact &amp; Enquiries</a></div>
       <div><h4>Members</h4><a href="/register">Join free</a><a href="/login">Sign in</a><a href="/dashboard">My Dashboard</a><% if(locals.user&&user.role==='admin'){ %><a href="/admin">Admin Dashboard</a><% } %></div>
     </div>
-    <hr style="border:0;border-top:1px solid #3A3D3F;margin:28px 0">
+    <hr class="footer-rule">
     <p class="small">© 2026 InteractUp Community. All rights reserved. Created for students and builders.</p>
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/assets/js/main.js?v=4"></script>
+<script src="/assets/js/main.js?v=5"></script>
 <% if(typeof extraScript!=='undefined'&&extraScript){ %><script src="<%= extraScript %>"></script><% } %>
 </body>
 </html>

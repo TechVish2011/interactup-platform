@@ -1,0 +1,58 @@
+/* Scroll-driven 3D film intro (WebGL, see /assets/js/intro-3d.js) */
+.intro{position:relative;height:1000svh;margin-top:-72px;background:#07051a;color:#fff}
+.intro__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 62% 50%,#2a1768 0,#07051a 65%)}
+.intro__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro__shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,#07051ad9 0,#07051a80 30%,transparent 55%),
+  linear-gradient(0deg,#07051acc 0,transparent 22%),
+  radial-gradient(ellipse at center,transparent 55%,#07051a99 100%)}
+.intro__slides{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(80px,12vh,120px) clamp(20px,6vw,96px) 90px;pointer-events:none}
+.intro__slide{position:absolute;max-width:min(34rem,100% - 2.5rem);opacity:0;transform:translateY(24px);pointer-events:none;will-change:opacity,transform}
+.intro__slide.is-active{opacity:1;transform:none;pointer-events:auto}
+.intro--gl .intro__slide{transition:none}
+.intro__tag{display:inline-block;margin:0 0 14px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffb27a}
+.intro__slide h2,.intro__slide h1{margin:0 0 16px;font-size:clamp(2.3rem,6vw,4.8rem);line-height:1.02;color:#fff;letter-spacing:-.02em;text-shadow:0 4px 40px #07051a}
+.intro__slide h1 em,.intro__slide h2 em{font-style:normal;background:linear-gradient(90deg,#b69cff,#ff9a4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro__slide p{margin:0 0 22px;font-size:clamp(1rem,2vw,1.16rem);line-height:1.55;color:#e4dcff;text-shadow:0 2px 20px #07051a}
+.intro__slide .btn{margin:0 8px 8px 0}
+.intro .btn-primary{background:#ff9a4d;color:#1c0f2e;border-color:#ff9a4d}
+.intro .btn-ghost{color:#fff!important;border-color:#ffffffaa!important;background:#ffffff14!important}
+.intro .btn-ghost:hover{background:#ffffff2b!important}
+.intro__skip{position:fixed;z-index:40;right:16px;bottom:18px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#1c0f2e;font-weight:700;text-decoration:none;box-shadow:0 8px 30px #0008;transition:opacity .25s,transform .25s}
+.intro__skip:hover,.intro__skip:focus-visible{background:#ff9a4d;color:#1c0f2e}
+.intro__skip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.intro__skip.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}
+.intro__progress{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);bottom:26px;display:flex;align-items:center;gap:14px;color:#d7ccff;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.intro__cue{min-width:9.5em}
+.intro__bar{flex:1;height:2px;background:#ffffff26;border-radius:2px;overflow:hidden;margin-right:130px}
+.intro__bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b6cff,#ff9a4d)}
+.intro__fade{position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--bg,#fbf8f1)}
+#site{position:relative;scroll-margin-top:0;background:var(--bg,#fbf8f1)}
+#site:focus{outline:none}
+/* Header steps aside while the film plays */
+.site-header{transition:transform .4s ease,visibility 0s}
+.intro-on .site-header{transform:translateY(-100%);visibility:hidden;transition:transform .4s ease,visibility 0s .4s}
+@media(max-width:700px){
+  .intro{height:900svh}
+  .intro__slides{align-items:flex-end;padding-bottom:84px}
+  .intro__shade{background:linear-gradient(0deg,#07051a 0,#07051ae0 34%,transparent 62%),radial-gradient(ellipse at center,transparent 50%,#07051a99 100%)}
+  .intro__slide h2,.intro__slide h1{font-size:clamp(2rem,9vw,2.6rem)}
+  .intro__slide p{font-size:.98rem;margin-bottom:16px}
+  .intro__progress{bottom:22px}
+  .intro__bar{margin-right:0}
+  .intro__skip{bottom:auto;top:16px;right:12px;min-height:40px;padding:0 14px}
+}
+/* Static fallback: reduced motion or no WebGL */
+@media(prefers-reduced-motion:reduce){
+  .intro{height:auto;margin-top:0}
+  .intro__stage{position:static;height:auto}
+  .intro__canvas,.intro__shade,.intro__progress,.intro__fade{display:none}
+  .intro__slides{position:static;display:block;padding:56px 24px}
+  .intro__slide{position:static;opacity:1!important;transform:none!important;max-width:none;margin-bottom:36px;pointer-events:auto}
+  .site-header{transition:none}
+}
+.intro--static .intro{height:auto;margin-top:0}
+.intro--static .intro__stage{position:static;height:auto}
+.intro--static .intro__canvas,.intro--static .intro__shade,.intro--static .intro__progress,.intro--static .intro__fade{display:none}
+.intro--static .intro__slides{position:static;display:block;padding:56px 24px}
+.intro--static .intro__slide{position:static;opacity:1!important;transform:none!important;max-width:none;margin-bottom:36px;pointer-events:auto}

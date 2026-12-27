@@ -5,7 +5,7 @@ const { db } = require('./src/db');
 const { seed } = require('./src/seed');
 const mw = require('./src/middleware');
 
-seed();
+
 
 // Resolve views/public robustly: locally __dirname/views, but inside a bundled
 // Netlify Function __dirname differs — search upward and known locations.
@@ -32,10 +32,18 @@ app.set('views', viewsDir);
 app.use(express.urlencoded({extended:false, limit:'100kb'}));
 app.use(express.json({limit:'100kb'}));
 app.use('/assets', express.static(publicDir));
-app.use(mw.parseCookies, mw.securityHeaders, mw.attachUser, mw.csrfProtect);
+let ready;
+app.use((req,res,next)=>{
+  ready ||= db.initialize(seed).catch(err=>{ ready=null; throw err; });
+  ready.then(()=>next(),next);
+});
+app.use(mw.parseCookies, mw.securityHeaders, (req,res,next)=>mw.attachUser(req,res,next).catch(next), mw.csrfProtect);
 
 app.use(require('./src/routes/public'));
 app.use(require('./src/routes/auth'));
+app.use(require('./src/routes/practice-partners'));
+app.use(require('./src/routes/community-tools'));
+app.use(require('./src/routes/account-tools'));
 app.use(require('./src/routes/admin'));
 
 app.use((req,res)=>res.status(404).render('error',{title:'Page not found',message:'The page you requested could not be found.',status:404}));

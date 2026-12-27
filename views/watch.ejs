@@ -1,0 +1,19 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container">
+  <div class="eyebrow">37-second walkthrough</div>
+  <h1>What is InteractUp?</h1>
+  <p class="muted">InteractUp is a community for practicing public speaking, debate, interviews, and leadership. See what you can do on your first visit.</p>
+  <div class="grid2 watch-layout">
+    <div class="card watch-player">
+      <%- include('partials/explainer-video', {videoId:'explainerVideo'}) %>
+      <p class="small muted" id="videoDescription">Narrated in English. Read the transcript on this page.</p>
+      <p><a href="/assets/media/interactup-explainer-motion.mp4" download="interactup-explainer.mp4">Download the MP4</a></p>
+    </div>
+    <div class="card">
+      <h2>Video transcript</h2>
+      <%- include('partials/explainer-transcript') %>
+      <a class="btn btn-primary" href="/practice-lab">Try the Practice Lab</a>
+    </div>
+  </div>
+</div></section>
+<%- include('partials/foot') %>

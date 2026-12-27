@@ -4,4 +4,9 @@
 <h1 style="margin-top:12px"><%= item.title %></h1><div class="gold-rule"></div>
 <p style="font-size:1.08rem"><%= item.description||item.summary %></p>
 <p class="muted small">Coverage: <%= item.city||'Pan-India' %> · Owner: <%= item.owner||'InteractUp' %></p>
-<a class="btn btn-primary" href="/contact">Express interest in this track</a></div></section><%- include('partials/foot') %>
+<p class="muted">Skill: <%= item.skill||'To be confirmed' %> · Weekly commitment: <%= item.commitment||'To be confirmed' %> · Format: <%= item.format||'To be confirmed' %></p>
+<% if(user){ %><form method="post" action="/projects/<%= item.slug %>/shortlist"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost" type="submit" name="action" value="<%= saved?'remove':'save' %>"><%= saved?'Remove from shortlist':'Save to shortlist' %></button></form>
+<% if(application){ %><p>Application status: <span class="badge"><%= application.status %></span></p>
+<% }else if(['Open','Active'].includes(item.status)){ %><form class="card partner-form" method="post" action="/projects/<%= item.slug %>/apply"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><label for="projectNote">Why are you interested?</label><textarea id="projectNote" name="note" minlength="15" maxlength="1600" required></textarea><button class="btn btn-primary" type="submit">Submit application</button></form><% } %>
+<% }else{ %><a class="btn btn-primary" href="/login">Sign in to save or apply</a><% } %>
+</div></section><%- include('partials/foot') %>

@@ -1,0 +1,4 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container"><div class="eyebrow">Verified work</div><h1><%= member.name %></h1><p class="muted">Projects this member chose to publish after an InteractUp administrator marked them completed.</p>
+<div class="grid3"><% items.forEach(item=>{ %><article class="card"><span class="badge">Verified completion</span><h2><%= item.title %></h2></article><% }); %></div></div></section>
+<%- include('partials/foot') %>

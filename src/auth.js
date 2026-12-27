@@ -13,17 +13,17 @@ function verifyPassword(pw, stored){
     return crypto.timingSafeEqual(Buffer.from(hash,'hex'), Buffer.from(calc,'hex'));
   }catch(e){ return false; }
 }
-function createSession(userId){
+async function createSession(userId){
   const token = crypto.randomBytes(32).toString('hex');
-  audit(userId,'session.create','');
-  db.prepare('INSERT INTO sessions(id,user_id,expires_at) VALUES(?,?,datetime(\'now\',\'+7 days\'))').run(token,userId);
+  (await audit(userId,'session.create',''));
+  (await db.prepare('INSERT INTO sessions(id,user_id,expires_at) VALUES(?,?,datetime(\'now\',\'+7 days\'))').run(token,userId));
   return token;
 }
-function destroySession(token){ if(token) db.prepare('DELETE FROM sessions WHERE id=?').run(token); }
-function userForToken(token){
+async function destroySession(token){ if(token) (await db.prepare('DELETE FROM sessions WHERE id=?').run(token)); }
+async function userForToken(token){
   if(!token) return null;
-  const row = db.prepare(`SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id
-    WHERE s.id=? AND s.expires_at > datetime('now')`).get(token);
+  const row = (await db.prepare(`SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id
+    WHERE s.id=? AND s.expires_at > datetime('now')`).get(token));
   return row || null;
 }
 function csrfTokenFor(req){

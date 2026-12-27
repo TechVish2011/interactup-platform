@@ -1,0 +1,109 @@
+
+CREATE TABLE IF NOT EXISTS users(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL,
+ role TEXT NOT NULL DEFAULT 'member' CHECK(role IN ('member','admin')),
+ name TEXT NOT NULL, college TEXT DEFAULT '', bio TEXT DEFAULT '', linkedin TEXT DEFAULT '',
+ created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS sessions(
+ id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ created_at TEXT DEFAULT (datetime('now')), expires_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS initiatives(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
+ category TEXT NOT NULL DEFAULT 'Community', summary TEXT DEFAULT '', description TEXT DEFAULT '',
+ status TEXT DEFAULT 'Open', published INTEGER DEFAULT 1, created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS participations(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+ initiative_id INTEGER REFERENCES initiatives(id) ON DELETE CASCADE, created_at TEXT DEFAULT (datetime('now')),
+ UNIQUE(user_id, initiative_id));
+CREATE TABLE IF NOT EXISTS projects(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
+ category TEXT DEFAULT 'Live Project', city TEXT DEFAULT '', summary TEXT DEFAULT '', description TEXT DEFAULT '',
+ status TEXT DEFAULT 'Active', owner TEXT DEFAULT 'InteractUp', published INTEGER DEFAULT 1,
+ created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS experiences(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
+ type TEXT DEFAULT 'Story', summary TEXT DEFAULT '', body TEXT DEFAULT '', author TEXT DEFAULT '',
+ published INTEGER DEFAULT 1, created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS enquiries(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, subject TEXT NOT NULL,
+ message TEXT NOT NULL, status TEXT DEFAULT 'Open', created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS points_ledger(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+ points INTEGER NOT NULL, kind TEXT DEFAULT 'award', reason TEXT DEFAULT '', created_by INTEGER,
+ created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS achievements(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+ title TEXT NOT NULL, code TEXT UNIQUE NOT NULL, created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS streaks(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+ day TEXT NOT NULL, points INTEGER DEFAULT 10, created_at TEXT DEFAULT (datetime('now')),
+ UNIQUE(user_id, day));
+CREATE TABLE IF NOT EXISTS booth_sessions(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+ topic TEXT DEFAULT '', duration_sec INTEGER DEFAULT 0, transcript TEXT DEFAULT '', score INTEGER DEFAULT 0,
+ created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS tasks(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, description TEXT DEFAULT '', points INTEGER DEFAULT 10,
+ active INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS task_claims(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+ task_id INTEGER REFERENCES tasks(id) ON DELETE CASCADE, status TEXT DEFAULT 'Claimed',
+ created_at TEXT DEFAULT (datetime('now')), UNIQUE(user_id, task_id));
+CREATE TABLE IF NOT EXISTS certificates(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, holder TEXT NOT NULL,
+ org TEXT DEFAULT '', event_name TEXT DEFAULT '', issued TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS announcements(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, body TEXT DEFAULT '', tag TEXT DEFAULT 'Update',
+ created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS committee(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, role TEXT DEFAULT '', tenure TEXT DEFAULT '2026',
+ bio TEXT DEFAULT '', initials TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS audit_log(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, actor_id INTEGER, action TEXT NOT NULL, details TEXT DEFAULT '',
+ created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS practice_partner_profiles(
+ user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+ goal TEXT NOT NULL, availability TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rehearsal_reviews(
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ session_id INTEGER NOT NULL REFERENCES booth_sessions(id) ON DELETE CASCADE,
+ owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ reviewer_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','accepted','declined','revoked')),
+ clarity INTEGER, structure INTEGER, delivery INTEGER, strength TEXT, improvement TEXT,
+ feedback_at TEXT, UNIQUE(session_id, reviewer_id));
+CREATE TABLE IF NOT EXISTS chapters(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, campus TEXT NOT NULL UNIQUE, city TEXT NOT NULL,
+ description TEXT NOT NULL, organizer_id INTEGER REFERENCES users(id) ON DELETE SET NULL);
+CREATE TABLE IF NOT EXISTS chapter_applications(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ campus TEXT NOT NULL, city TEXT NOT NULL, proposal TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Submitted',
+ UNIQUE(user_id,campus));
+CREATE TABLE IF NOT EXISTS chapter_events(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, chapter_id INTEGER NOT NULL REFERENCES chapters(id) ON DELETE CASCADE,
+ title TEXT NOT NULL, starts_at TEXT NOT NULL, duration INTEGER NOT NULL, location TEXT NOT NULL,
+ capacity INTEGER NOT NULL CHECK(capacity BETWEEN 1 AND 500));
+CREATE TABLE IF NOT EXISTS chapter_rsvps(
+ event_id INTEGER NOT NULL REFERENCES chapter_events(id) ON DELETE CASCADE,
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, seat INTEGER NOT NULL,
+ PRIMARY KEY(event_id,user_id), UNIQUE(event_id,seat));
+CREATE TABLE IF NOT EXISTS review_reports(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, review_id INTEGER NOT NULL REFERENCES rehearsal_reviews(id) ON DELETE CASCADE,
+ reporter_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ reason TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Open', UNIQUE(review_id,reporter_id));
+CREATE TABLE IF NOT EXISTS project_details(
+ project_id INTEGER PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+ skill TEXT NOT NULL, commitment TEXT NOT NULL, format TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS project_shortlist(
+ project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY(project_id,user_id));
+CREATE TABLE IF NOT EXISTS project_applications(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, note TEXT NOT NULL,
+ status TEXT NOT NULL DEFAULT 'Submitted', UNIQUE(project_id,user_id));
+CREATE TABLE IF NOT EXISTS member_preferences(
+ user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+ event_reminders INTEGER NOT NULL DEFAULT 0, practice_reminders INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS portfolio_items(
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ kind TEXT NOT NULL, item_id INTEGER NOT NULL, PRIMARY KEY(user_id,kind,item_id));

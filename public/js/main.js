@@ -1,24 +1,39 @@
 // InteractUp — navigation, toast, confirm dialogs, animated counters
 (function(){
-  // Preloader (loading page): reveal once loaded, always clean up
-  var pre=document.getElementById('preloader');
-  if(pre){
-    var hidePre=function(){ pre.classList.add('done'); setTimeout(function(){ if(pre.parentNode) pre.parentNode.removeChild(pre); },600); };
-    if(document.readyState==='complete') setTimeout(hidePre,1150);
-    else window.addEventListener('load',function(){ setTimeout(hidePre,1150); });
-    setTimeout(hidePre,2800); // safety fallback
+  // Navigation disclosures stay synchronized with their expanded state.
+  var btn=document.getElementById('menuBtn'), nav=document.getElementById('mainNav');
+  var groups=Array.from(document.querySelectorAll('.nav-group'));
+  function setGroup(group,open){
+    group.classList.toggle('open',open);
+    group.querySelector('.nav-drop').setAttribute('aria-expanded',String(open));
   }
-
-  // Dropdown nav groups (click/keyboard; hover handled in CSS on desktop)
-  document.querySelectorAll('.nav-group').forEach(function(g){
-    var b=g.querySelector('.nav-drop'); if(!b) return;
-    b.addEventListener('click',function(e){ e.stopPropagation();
-      var open=g.classList.toggle('open'); b.setAttribute('aria-expanded',open);
-      document.querySelectorAll('.nav-group').forEach(function(o){ if(o!==g){ o.classList.remove('open'); var ob=o.querySelector('.nav-drop'); if(ob) ob.setAttribute('aria-expanded','false'); } });
+  function closeGroups(except){ groups.forEach(function(group){ if(group!==except) setGroup(group,false); }); }
+  function setMenu(open){
+    if(!btn||!nav)return;
+    nav.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    if(!open)closeGroups();
+  }
+  groups.forEach(function(group){
+    group.querySelector('.nav-drop').addEventListener('click',function(){
+      closeGroups(group); setGroup(group,!group.classList.contains('open'));
     });
+    group.addEventListener('focusout',function(event){ if(event.relatedTarget&&!group.contains(event.relatedTarget))setGroup(group,false); });
   });
-  document.addEventListener('click',function(){ document.querySelectorAll('.nav-group.open').forEach(function(g){ g.classList.remove('open'); }); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') document.querySelectorAll('.nav-group.open').forEach(function(g){ g.classList.remove('open'); }); });
+  if(btn&&nav){
+    btn.addEventListener('click',function(){ setMenu(!nav.classList.contains('open')); });
+    nav.addEventListener('focusout',function(event){ if(event.relatedTarget&&event.relatedTarget!==btn&&!nav.contains(event.relatedTarget))setMenu(false); });
+  }
+  document.addEventListener('click',function(event){
+    if(!event.target.closest('.nav-group'))closeGroups();
+    if(nav&&btn&&!nav.contains(event.target)&&!btn.contains(event.target))setMenu(false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key!=='Escape')return;
+    const group=groups.find(item=>item.classList.contains('open'));
+    if(group){ setGroup(group,false); group.querySelector('.nav-drop').focus(); event.preventDefault(); }
+    else if(nav?.classList.contains('open')){ setMenu(false); btn.focus(); event.preventDefault(); }
+  });
   // Sticky header shadow on scroll
   var hdr=document.querySelector('.site-header');
   if(hdr){ var onS=function(){ hdr.classList.toggle('scrolled', window.scrollY>8); }; window.addEventListener('scroll',onS,{passive:true}); onS(); }
@@ -33,8 +48,6 @@
   document.querySelectorAll('form[method="post"]').forEach(function(f){
     f.addEventListener('submit',function(){ var b=f.querySelector('button[type=submit]'); if(b&&!b.hasAttribute('data-keep')) setTimeout(function(){ b.disabled=true; b.textContent='Please wait…'; },0); });
   });
-  var btn=document.getElementById('menuBtn'), nav=document.getElementById('mainNav');
-  if(btn&&nav) btn.addEventListener('click',function(){ nav.classList.toggle('open'); btn.setAttribute('aria-expanded', nav.classList.contains('open')); });
   window.showToast=function(msg){
     var t=document.getElementById('toast'); if(!t) return;
     t.textContent=msg; t.classList.add('show');
@@ -46,15 +59,6 @@
     });
   });
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Scroll reveal: tag content blocks, animate in as they enter the viewport
-  if(!reduced && 'IntersectionObserver' in window){
-    var targets = document.querySelectorAll('.card, .stat, .section-head, .metric, .table-wrap, .form-card');
-    targets.forEach(function(el){ el.classList.add('reveal'); });
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, {threshold: 0.12});
-    targets.forEach(function(el){ io.observe(el); });
-  }
   // Subtle 3D tilt on marked cards (desktop pointers only)
   if(!reduced && window.matchMedia && window.matchMedia('(pointer:fine)').matches){
     document.querySelectorAll('[data-tilt]').forEach(function(el){

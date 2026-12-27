@@ -1,21 +1,21 @@
 const { db, audit } = require('./db');
 const { hashPassword } = require('./auth');
 
-function seed(){
+async function seed(){
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@interactup.in';
-  const adminPw = process.env.ADMIN_PASSWORD || 'Admin@123456';
-  let admin = db.prepare('SELECT id FROM users WHERE email=?').get(adminEmail);
-  if(!admin){
-    const r = db.prepare('INSERT INTO users(email,password_hash,role,name,college) VALUES(?,?,?, ?,?)')
-      .run(adminEmail, hashPassword(adminPw), 'admin', 'InteractUp Administrator', 'InteractUp HQ');
+  const adminPw = process.env.ADMIN_PASSWORD || (process.env.VERCEL ? null : 'Admin@123456');
+  let admin = (await db.prepare('SELECT id FROM users WHERE email=?').get(adminEmail));
+  if(!admin && adminPw){
+    const r = (await db.prepare('INSERT INTO users(email,password_hash,role,name,college) VALUES(?,?,?, ?,?)')
+      .run(adminEmail, hashPassword(adminPw), 'admin', 'InteractUp Administrator', 'InteractUp HQ'));
     admin = { id: Number(r.lastInsertRowid) };
     console.log('Admin created:', adminEmail);
   }
-  const demo = db.prepare('SELECT id FROM users WHERE email=?').get('member@interactup.in');
-  if(!demo){
-    db.prepare('INSERT INTO users(email,password_hash,role,name,college,bio) VALUES(?,?,?,?,?,?)')
+  const demo = (await db.prepare('SELECT id FROM users WHERE email=?').get('member@interactup.in'));
+  if(!demo && !process.env.VERCEL){
+    (await db.prepare('INSERT INTO users(email,password_hash,role,name,college,bio) VALUES(?,?,?,?,?,?)')
       .run('member@interactup.in', hashPassword('Member@123456'), 'member', 'Aarav Sharma', 'Delhi University',
-        'Engineering student building fluency, debating and live-project experience.');
+        'Engineering student building fluency, debating and live-project experience.'));
   }
   const initiatives = [
     ['fluency-weekend-sessions','Fluency & Weekend Sessions','Soft Skills & Stage','Weekly certified fluency batches, impromptu debates and JAM circles designed to eliminate stage fear — 100% free.'],
@@ -33,7 +33,7 @@ function seed(){
     ['interactup-professionals','InteractUp Professionals','Hard Skills & Careers','Cross-industry networking meetups, referrals and career transitions for working professionals.'],
   ];
   const ins = db.prepare('INSERT OR IGNORE INTO initiatives(slug,title,category,summary,description) VALUES(?,?,?,?,?)');
-  initiatives.forEach(i=>ins.run(i[0],i[1],i[2],i[3],i[3]+' Open to students, professionals and founders across all disciplines. Registration is free; participation is recorded in your member dashboard.'));
+  for(const i of initiatives) await ins.run(i[0],i[1],i[2],i[3],i[3]+' Open to students, professionals and founders across all disciplines. Registration is free; participation is recorded in your member dashboard.');
 
   const projects = [
     ['mystery-audit','Mystery Audit','Live Project','Pan-India','On-ground customer experience evaluations, branch service-quality checks and compliance reporting across Indian cities.'],
@@ -44,7 +44,10 @@ function seed(){
     ['corporate-collaborations','Corporate Collaborations & Competitions','Partnership','Pan-India','Custom corporate collaborations, case leagues and managed national competitions.'],
   ];
   const pin = db.prepare('INSERT OR IGNORE INTO projects(slug,title,category,city,summary,description) VALUES(?,?,?,?,?,?)');
-  projects.forEach(p=>pin.run(p[0],p[1],p[2],p[3],p[4],p[4]));
+  for(const p of projects) await pin.run(p[0],p[1],p[2],p[3],p[4],p[4]);
+  for(const [slug,skill,format] of [['mystery-audit','Auditing','On-site'],['fixed-asset-audit','Auditing','On-site'],['stock-audit','Auditing','On-site'],['pan-india-market-research','Research','On-site'],['campus-activation','Outreach','On-site'],['corporate-collaborations','Strategy','To be confirmed']]){
+    await db.prepare(`INSERT INTO project_details(project_id,skill,commitment,format) SELECT id,?,'To be confirmed',? FROM projects WHERE slug=? ON CONFLICT DO NOTHING`).run(skill,format,slug);
+  }
 
   const exps = [
     ['new-delhi-immersion','University Immersion — New Delhi Edition','Immersion','Institutional experiential learning with pedagogy, market sprints, mind games and cultural immersion hosted for partner campuses and student delegates.'],
@@ -52,24 +55,24 @@ function seed(){
     ['fluency-batches','Fluency Chapters: Mon/Wed Batches','Speaking','Intensive impromptu speaking and operations coaching batches strictly capped at 4 people to maximise diagnostics.'],
   ];
   const ein = db.prepare('INSERT OR IGNORE INTO experiences(slug,title,type,summary,body) VALUES(?,?,?,?,?)');
-  exps.forEach(e=>ein.run(e[0],e[1],e[2],e[3],e[3]));
+  for(const e of exps) await ein.run(e[0],e[1],e[2],e[3],e[3]);
 
-  if(db.prepare('SELECT COUNT(*) c FROM announcements').get().c===0){
-    db.prepare('INSERT INTO announcements(title,body,tag) VALUES(?,?,?)').run('Fluency Chapters: Mon/Wed slots open','Mrs. Shweta Shukla has opened remaining slots for intensive impromptu speaking batches, capped at 4 people.','Active Slots');
-    db.prepare('INSERT INTO announcements(title,body,tag) VALUES(?,?,?)').run('Connect Circle: Bangalore meetup announced','Offline Bangalore Chapter mixer next weekend — referrals, CV diagnostics and community building.','Community');
-    db.prepare('INSERT INTO announcements(title,body,tag) VALUES(?,?,?)').run('InteractUp crosses 5,000 confident builders','Together we have solved 400+ business casing outlines and helped 300+ students conquer stage anxiety.','Milestone');
+  if((await db.prepare('SELECT COUNT(*) c FROM announcements').get()).c===0){
+    (await db.prepare('INSERT INTO announcements(title,body,tag) VALUES(?,?,?)').run('Fluency Chapters: Mon/Wed slots open','Mrs. Shweta Shukla has opened remaining slots for intensive impromptu speaking batches, capped at 4 people.','Active Slots'));
+    (await db.prepare('INSERT INTO announcements(title,body,tag) VALUES(?,?,?)').run('Connect Circle: Bangalore meetup announced','Offline Bangalore Chapter mixer next weekend — referrals, CV diagnostics and community building.','Community'));
+    (await db.prepare('INSERT INTO announcements(title,body,tag) VALUES(?,?,?)').run('InteractUp crosses 5,000 confident builders','Together we have solved 400+ business casing outlines and helped 300+ students conquer stage anxiety.','Milestone'));
   }
-  if(db.prepare('SELECT COUNT(*) c FROM committee').get().c===0){
-    db.prepare('INSERT INTO committee(name,role,tenure,bio,initials) VALUES(?,?,?,?,?)').run('Aditya Govil','Founder','2026','Founder of InteractUp. Leads national strategy, partnerships and community governance.','AG');
+  if((await db.prepare('SELECT COUNT(*) c FROM committee').get()).c===0){
+    (await db.prepare('INSERT INTO committee(name,role,tenure,bio,initials) VALUES(?,?,?,?,?)').run('Aditya Govil','Founder','2026','Founder of InteractUp. Leads national strategy, partnerships and community governance.','AG'));
   }
-  if(db.prepare('SELECT COUNT(*) c FROM certificates').get().c===0){
-    db.prepare('INSERT INTO certificates(code,holder,org,event_name,issued) VALUES(?,?,?,?,?)').run('IU-CERT-2026-0001','Aarav Sharma','Delhi University','Central Event — Fluency Debate, 1st Place','2026-05-01');
+  if((await db.prepare('SELECT COUNT(*) c FROM certificates').get()).c===0){
+    (await db.prepare('INSERT INTO certificates(code,holder,org,event_name,issued) VALUES(?,?,?,?,?)').run('IU-CERT-2026-0001','Aarav Sharma','Delhi University','Central Event — Fluency Debate, 1st Place','2026-05-01'));
   }
-  if(db.prepare('SELECT COUNT(*) c FROM tasks').get().c===0){
-    db.prepare('INSERT INTO tasks(title,description,points) VALUES(?,?,?)').run('Complete a 30-second Speaker Booth session','Speak on your impromptu topic and submit a session. Points are awarded after admin review of your booth records.','15');
-    db.prepare('INSERT INTO tasks(title,description,points) VALUES(?,?,?)').run('Attend a weekend Fluency session','Join a weekly fluency batch and log participation.','25');
+  if((await db.prepare('SELECT COUNT(*) c FROM tasks').get()).c===0){
+    (await db.prepare('INSERT INTO tasks(title,description,points) VALUES(?,?,?)').run('Complete a 30-second Speaker Booth session','Speak on your impromptu topic and submit a session. Points are awarded after admin review of your booth records.','15'));
+    (await db.prepare('INSERT INTO tasks(title,description,points) VALUES(?,?,?)').run('Attend a weekend Fluency session','Join a weekly fluency batch and log participation.','25'));
   }
-  console.log('Seed complete. Admin:', adminEmail, '| Demo member: member@interactup.in / Member@123456');
+  console.log('Seed complete.');
 }
-if(require.main===module) seed();
+
 module.exports = { seed };

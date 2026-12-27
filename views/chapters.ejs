@@ -1,0 +1,21 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container"><div class="eyebrow">Campus community</div><h1>Campus Chapters</h1>
+<p class="muted">Find a campus chapter, reserve a seat at an event, or apply to start one.</p>
+<% if(organizer||user?.role==='admin'){ %><p><a href="/chapters/organizer">Open organizer dashboard →</a></p><% } %>
+<form class="filter-bar" method="get"><div class="search-box"><label for="campusSearch">Campus or city</label><input id="campusSearch" name="campus" value="<%= query %>"></div><button class="btn btn-ghost" type="submit">Find chapters</button></form>
+<div class="grid3"><% chapters.forEach(c=>{ %><article class="card"><h2><%= c.campus %></h2><p><%= c.city %><% if(c.organizer){ %> · <%= c.organizer %><% } %></p><p class="muted"><%= c.description %></p></article><% }); %></div>
+<% if(!chapters.length){ %><p>No chapters match yet.</p><% } %>
+<section class="card partner-form"><h2>Upcoming chapter events</h2>
+<% if(!events.length){ %><p>No upcoming events are listed yet.</p><% } %>
+<% events.forEach(e=>{ %><article class="action-row"><div><h3><%= e.title %></h3><p><%= e.campus %> · <%= new Date(e.starts_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}) %> IST · <%= e.duration %> min</p><p class="muted"><%= e.location %> · <%= e.taken %>/<%= e.capacity %> seats reserved</p><a href="/chapters/events/<%= e.id %>/calendar">Download calendar event (.ics)</a></div>
+<% if(user){ %><form method="post" action="/chapters/events/<%= e.id %>/<%= e.joined?'cancel':'rsvp' %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost" type="submit" <%= !e.joined&&e.taken>=e.capacity?'disabled':'' %>><%= e.joined?'Cancel RSVP':e.taken>=e.capacity?'Full':'Reserve a seat' %></button></form><% }else{ %><a class="btn btn-ghost" href="/login">Sign in to RSVP</a><% } %>
+</article><% }); %></section>
+<section class="card partner-form"><h2>Start a chapter</h2>
+<% if(user){ %><form method="post" action="/chapters/apply"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<div class="field"><label for="chapterCampus">Campus name</label><input name="campus" id="chapterCampus" minlength="3" maxlength="120" required></div>
+<div class="field"><label for="chapterCity">City</label><input name="city" id="chapterCity" minlength="2" maxlength="80" required></div>
+<div class="field"><label for="chapterProposal">What would your chapter do?</label><textarea name="proposal" id="chapterProposal" minlength="20" maxlength="1800" required></textarea></div>
+<button class="btn btn-primary" type="submit">Submit proposal</button></form>
+<% if(applications.length){ %><h3>Your applications</h3><ul><% applications.forEach(a=>{ %><li><%= a.campus %> · <span class="badge"><%= a.status %></span></li><% }); %></ul><% } %>
+<% }else{ %><a class="btn btn-ghost" href="/login">Sign in to apply</a><% } %></section>
+</div></section><%- include('partials/foot') %>
