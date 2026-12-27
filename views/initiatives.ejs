@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container">
+<div class="eyebrow">Everything under one roof</div><h1>Initiatives</h1>
+<p class="muted" style="max-width:640px">From conquering stage fear to financial valuation, live industry projects and global exchanges — every initiative is built for holistic growth. Joining is free and recorded in your dashboard.</p>
+<form method="get" action="/initiatives" class="filter-bar" role="search">
+<div class="search-box"><label class="sr-only" for="q">Search initiatives</label><input id="q" name="q" value="<%= q %>" placeholder="Search by name or keyword…"><% if(cat){ %><input type="hidden" name="category" value="<%= cat %>"><% } %></div>
+<button class="btn btn-dark" type="submit">Search</button>
+</form>
+<div class="chips" role="group" aria-label="Filter by category">
+<a class="chip<%= !cat?' on':'' %>" href="/initiatives<%= q?'?q='+encodeURIComponent(q):'' %>">All</a>
+<% categories.forEach(function(c){ %><a class="chip<%= cat===c?' on':'' %>" href="/initiatives?category=<%= encodeURIComponent(c) %><%= q?'&q='+encodeURIComponent(q):'' %>"><%= c %></a><% }); %>
+</div>
+<p class="muted small" style="margin:16px 0 20px"><%= initiatives.length %> initiative<%= initiatives.length===1?'':'s' %> <%= (q||cat)?'match your filters':'available' %></p>
+<% if(initiatives.length){ %><div class="grid3"><% initiatives.forEach(function(i){ %>
+<article class="card"><span class="cat"><%= i.category %></span><h3><%= i.title %></h3><p class="muted"><%= i.summary %></p><span class="badge"><%= i.status %></span> <a href="/initiatives/<%= i.slug %>">Details &amp; join →</a></article>
+<% }); %></div><% } else { %><div class="empty"><h3>No initiatives match</h3><p>Try a different search or category.</p><a class="btn btn-ghost btn-sm" href="/initiatives">Clear filters</a></div><% } %>
+</div></section>
+<%- include('partials/foot') %>

@@ -1,0 +1,117 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Global &amp; Pan-India Ecosystem · 6,000+ Members · 45+ Campuses</div>
+      <h1>You don’t have to be great to start — but you have to <span class="foil">start to be great.</span></h1>
+      <div class="gold-rule"></div>
+      <p style="font-size:1.12rem" class="muted">A 100% free global public-speaking and leadership community for students of every discipline, working professionals and founders — to conquer stage fear, master impromptu speaking and debates, execute live industry projects, and connect worldwide.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn btn-primary" href="/register">Find your circle — join free</a>
+        <a class="btn btn-ghost" href="/speaker-booth">Try the 30-second Speaker Booth</a>
+      </div>
+      <p class="small muted" style="margin-top:14px">For students · For colleges · Live pan-India projects · No fees, ever.</p>
+    </div>
+    <aside class="hero-card" data-tilt aria-label="Community highlights">
+      <div class="hero-thumb" role="img" aria-label="A fluency workshop in session"></div>
+      <div class="eyebrow">Tonight in the community</div>
+      <h3>Fluency batches are forming</h3>
+      <p class="muted small">Weekly certified fluency, JAM and debate circles — capped small so every voice gets coached. Your first session is free.</p>
+      <div class="gold-rule"></div>
+      <h3 style="font-size:1rem">Top recognised members</h3>
+      <% if(leaderboard.length){ leaderboard.forEach(function(m,i){ %>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bg2)"><span><strong><%= i+1 %>.</strong> <%= m.name %> <span class="muted small"><%= m.college||'' %></span></span><span class="badge"><%= m.pts %> pts</span></div>
+      <% }); } else { %><p class="muted small">Recognition points appear here as members earn them.</p><% } %>
+      <a class="btn btn-dark btn-sm btn-block" style="margin-top:14px" href="/streak-arena">View Streak Arena</a>
+    </aside>
+  </div>
+  <div class="container"><div class="stats-row">
+    <div class="stat"><b data-count="<%= stats.members %>">0</b><span>Community members</span></div>
+    <div class="stat"><b data-count="45">0</b><span>Campus chapters &amp; reach</span></div>
+    <div class="stat"><b data-count="<%= stats.initiatives %>">0</b><span>Active initiatives</span></div>
+    <div class="stat"><b data-count="<%= stats.projects %>">0</b><span>Live project tracks</span></div>
+  </div></div>
+  <div class="hero-word" aria-hidden="true">SPEAK</div>
+  <a class="scroll-cue" href="#promise" aria-label="Scroll to explore"><span></span>Scroll</a>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Public Speaking ✦ Debate ✦ Leadership ✦ Live Projects ✦ Fluency Batches ✦ Streak Arena ✦ Mind Nutrients ✦ Pan-India ✦ 100% Free ✦</span>
+  <span>Public Speaking ✦ Debate ✦ Leadership ✦ Live Projects ✦ Fluency Batches ✦ Streak Arena ✦ Mind Nutrients ✦ Pan-India ✦ 100% Free ✦</span>
+</div></div>
+
+<section class="section" id="promise"><div class="container">
+  <div class="section-head"><div><div class="eyebrow">Start here</div><h2>Which describes you best?</h2><p class="muted" style="margin:0">Pick a path — we’ll show you the fastest way in.</p></div></div>
+  <div class="path-grid">
+    <a class="path-card" href="/initiatives?category=">
+      <span class="path-ico" aria-hidden="true">🎓</span><h3>I’m a student</h3><p>Conquer stage fear, build your CV, join live projects and internships.</p><span class="path-go">Explore initiatives →</span></a>
+    <a class="path-card" href="/community">
+      <span class="path-ico" aria-hidden="true">💼</span><h3>I’m a professional</h3><p>Domain circles, networking meetups and freelancing pathways.</p><span class="path-go">Meet the community →</span></a>
+    <a class="path-card" href="/contact">
+      <span class="path-ico" aria-hidden="true">🏫</span><h3>I represent a college</h3><p>Launch an official chapter with competitions, R&amp;D and exposure.</p><span class="path-go">Request chapter details →</span></a>
+    <a class="path-card" href="/projects">
+      <span class="path-ico" aria-hidden="true">🚀</span><h3>I’m building something</h3><p>Pitch events, funding opportunities and global idea testing.</p><span class="path-go">See live projects →</span></a>
+  </div>
+</div></section>
+
+<section class="section alt"><div class="container">
+  <div class="section-head"><div><div class="eyebrow">How it works</div><h2>From nervous to confident in three steps</h2></div></div>
+  <ol class="steps">
+    <li><span class="step-n">1</span><h3>Join free</h3><p class="muted">Create your account in under a minute and get 10 welcome points.</p></li>
+    <li><span class="step-n">2</span><h3>Practice daily</h3><p class="muted">Try the Speaker Booth, check in to the Streak Arena and join a circle.</p></li>
+    <li><span class="step-n">3</span><h3>Get recognised</h3><p class="muted">Earn points, climb the leaderboard and collect verifiable certificates.</p></li>
+  </ol>
+  <div class="cta-band">
+    <div><h3 style="margin:0 0 4px">Feeling nervous? Start with just 30 seconds.</h3><p class="muted" style="margin:0">Get a random topic and speak. No sign-up needed.</p></div>
+    <a class="btn btn-primary" href="/speaker-booth">Try the Speaker Booth</a>
+  </div>
+</div></section>
+<section class="photo-strip" aria-label="Community moments"><div class="container"><div class="photo-grid">
+  <figure class="photo-card"><img src="/assets/images/students.jpg" alt="InteractUp members laughing and learning together in the library" loading="lazy"><figcaption>Real circles, real friends<small>Connect Circle &amp; campus chapters</small></figcaption></figure>
+  <figure class="photo-card"><img src="/assets/images/workshop.jpg" alt="A member presenting ideas during a live project workshop" loading="lazy"><figcaption>Live project workshops<small>Pan-India execution teams</small></figcaption></figure>
+  <figure class="photo-card"><img src="/assets/images/collab.jpg" alt="Members collaborating and building ideas together" loading="lazy"><figcaption>Builders building together<small>Startups, casing &amp; co-creation</small></figcaption></figure>
+</div></div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><div><div class="eyebrow">Our work promise</div><h2>Development &amp; happiness, in one place</h2></div><a class="btn btn-ghost btn-sm" href="/about">About InteractUp →</a></div>
+  <div class="grid3">
+    <article class="card"><span class="cat">Students</span><h3>Leadership, careers &amp; real execution</h3><p class="muted">Leadership skills, CV building, interview prep, live projects, internships, freelancing and volunteering opportunities — plus the latest AI updates.</p></article>
+    <article class="card"><span class="cat">Working professionals</span><h3>Domain circles, wealth &amp; meetups</h3><p class="muted">Online and offline networking across Engineering, Medical, Law, Management, Finance and Tech, plus project and freelancing pathways.</p></article>
+    <article class="card"><span class="cat">Startups &amp; builders</span><h3>Funding, summits &amp; global testing</h3><p class="muted">Funding opportunities, startup summits, pitching competitions and a testing ground where new ideas are tried internationally.</p></article>
+  </div>
+</div></section>
+
+<section class="section alt"><div class="container">
+  <div class="section-head"><div><div class="eyebrow">Featured initiatives</div><h2>Jump in — don’t just watch</h2></div><a class="btn btn-primary btn-sm" href="/initiatives">All initiatives →</a></div>
+  <div class="grid3">
+    <% initiatives.forEach(function(i){ %>
+    <article class="card"><span class="cat"><%= i.category %></span><h3><%= i.title %></h3><p class="muted"><%= i.summary %></p><a href="/initiatives/<%= i.slug %>">Explore initiative →</a></article>
+    <% }); %>
+    <% if(!initiatives.length){ %><div class="empty">Initiatives will appear here once published by an administrator.</div><% } %>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><div><div class="eyebrow">Live projects</div><h2>Real-world execution beyond textbooks</h2></div><a class="btn btn-ghost btn-sm" href="/projects">All projects →</a></div>
+  <div class="grid2">
+    <% projects.forEach(function(p){ %>
+    <article class="card"><span class="cat"><%= p.category %> · <%= p.city||'Pan-India' %></span><h3><%= p.title %></h3><p class="muted"><%= p.summary %></p><span class="badge silver"><%= p.status %></span> <a href="/projects/<%= p.slug %>">Details →</a></article>
+    <% }); %>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <article class="card" style="background:var(--graphite);border-color:var(--graphite)"><span class="cat" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#E0DBFF">For colleges</span><h3 style="color:#F5F3EE">Launch an official InteractUp chapter</h3><p style="color:#CFCCF0">Campus competitions, R&amp;D integration, live projects, internships and international delegation exposure for partner campuses.</p><a class="btn btn-primary btn-sm" href="/contact">Request chapter details</a></article>
+    <article class="card"><span class="cat">Latest announcements</span><h3>Community wire</h3>
+      <% announcements.forEach(function(a){ %><p style="border-bottom:1px solid var(--bg2);padding-bottom:8px"><span class="badge"><%= a.tag %></span> <strong><%= a.title %></strong><br><span class="muted small"><%= a.body %></span></p><% }); %>
+    </article>
+  </div>
+</div></section>
+
+<section class="section alt"><div class="container">
+  <div class="eyebrow">Experiences &amp; the National Core Committee</div>
+  <h2 style="margin-bottom:24px">Stories from the floor — and the people who run it</h2>
+  <div class="grid3">
+    <% experiences.forEach(function(e){ %><article class="card"><span class="cat"><%= e.type %></span><h3><%= e.title %></h3><p class="muted"><%= e.summary %></p><a href="/experiences/<%= e.slug %>">Read experience →</a></article><% }); %>
+  </div>
+  <% if(committee.length){ %><div class="grid3" style="margin-top:22px"><% committee.forEach(function(c){ %><article class="card"><span class="badge dark"><%= c.tenure %></span><h3 style="margin-top:8px"><%= c.name %></h3><p class="muted small"><%= c.role %> — <%= c.bio %></p></article><% }); %></div><% } %>
+  <div style="text-align:center;margin-top:32px"><a class="btn btn-dark" href="/register">Create your free account</a> <a class="btn btn-ghost" href="/community">Meet the community</a></div>
+</div></section>
+<%- include('partials/foot') %>

@@ -1,0 +1,7 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container">
+<div class="eyebrow">Pan-India reach · 45+ cities</div><h1>Live Projects &amp; Real-World Execution</h1>
+<p class="muted" style="max-width:660px">Vetted, multidisciplinary cohorts execute structured on-ground assignments across Indian cities — bridging academics and the real corporate world.</p>
+<form method="get" action="/projects" style="display:flex;gap:10px;flex-wrap:wrap;margin:24px 0" role="search"><label class="small" style="flex:1;min-width:220px">Search projects<input name="q" value="<%= q %>" placeholder="e.g. audit, research, campus" aria-label="Search projects"></label><button class="btn btn-dark" type="submit" style="align-self:end">Search</button></form>
+<% if(projects.length){ %><div class="grid3"><% projects.forEach(function(p){ %><article class="card"><span class="cat"><%= p.category %> · <%= p.city||'Pan-India' %></span><h3><%= p.title %></h3><p class="muted"><%= p.summary %></p><span class="badge silver"><%= p.status %></span> <a href="/projects/<%= p.slug %>">View project →</a></article><% }); %></div><% } else { %><div class="empty"><h3>No projects match</h3><p>Try another search term.</p><a class="btn btn-ghost btn-sm" href="/projects">Clear search</a></div><% } %>
+</div></section><%- include('partials/foot') %>

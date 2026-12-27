@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container auth-wrap"><aside class="auth-side" aria-label="Why join InteractUp">
+<div class="eyebrow">Why InteractUp</div>
+<h2>Speak with confidence. Get recognised for it.</h2>
+<ul class="tick-list">
+<li><b>100% free</b> &mdash; no fees, ever</li>
+<li><b>Practice daily</b> with the Speaker Booth</li>
+<li><b>Earn points</b> and climb the Streak Arena</li>
+<li><b>Verifiable certificates</b> recruiters can check</li>
+</ul>
+<p class="small muted">6,000+ members across 45+ campuses.</p>
+</aside><div class="form-card">
+<div class="eyebrow">100% free, forever</div><h1>Create your account</h1>
+<p class="muted small">Join initiatives, save Speaker Booth sessions, build your streak and earn verified recognition points.</p>
+<% if(typeof errors!=='undefined'&&errors.length){ %><div class="alert alert-errors" role="alert"><ul style="margin:0;padding-left:18px"><% errors.forEach(function(e){ %><li><%= e %></li><% }); %></ul></div><% } %>
+<form method="post" action="/register" novalidate><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<div class="field"><label for="name">Full name *</label><input id="name" name="name" required autocomplete="name" value="<%= typeof form!=='undefined'&&form?form.name||'':'' %>"></div>
+<div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email" value="<%= typeof form!=='undefined'&&form?form.email||'':'' %>"></div>
+<div class="field"><label for="college">College / Organisation</label><input id="college" name="college" value="<%= typeof form!=='undefined'&&form?form.college||'':'' %>"></div>
+<div class="field"><label for="password">Password * <span class="muted">(8+ characters, hashed securely)</span></label><input id="password" name="password" type="password" required autocomplete="new-password" data-toggle-pass></div>
+<div class="field"><label for="password2">Confirm password *</label><input id="password2" name="password2" type="password" required autocomplete="new-password" data-toggle-pass></div>
+<button class="btn btn-primary btn-block" type="submit">Create free account (+10 welcome pts)</button></form>
+<p class="small muted" style="margin-top:16px">Already a member? <a href="/login">Sign in</a></p>
+</div></div></section><%- include('partials/foot') %>

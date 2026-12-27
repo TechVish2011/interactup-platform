@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container" style="max-width:820px">
+<a href="/initiatives" class="small">← All initiatives</a>
+<div style="margin-top:16px"><span class="badge"><%= item.category %></span> <span class="badge silver"><%= item.status %></span></div>
+<h1 style="margin-top:12px"><%= item.title %></h1><div class="gold-rule"></div>
+<p style="font-size:1.08rem"><%= item.description||item.summary %></p>
+<p class="muted small"><%= count %> member(s) have joined this initiative.</p>
+<% if(locals.user){ %>
+  <% if(joined){ %><div class="alert alert-success">✓ You are participating in this initiative. It appears in your dashboard.</div><a class="btn btn-dark" href="/dashboard">Open dashboard</a><% } else { %>
+  <form method="post" action="/initiatives/<%= item.slug %>/join"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-primary" type="submit">Join this initiative (+5 pts)</button></form><% } %>
+<% } else { %><a class="btn btn-primary" href="/login">Sign in to join</a> <a class="btn btn-ghost" href="/register">Create free account</a><% } %>
+</div></section>
+<%- include('partials/foot') %>

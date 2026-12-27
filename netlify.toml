@@ -1,0 +1,33 @@
+# InteractUp on Netlify
+# Backend runs as a Netlify Function (serverless-http wrapping Express).
+# Deploy via Git import or Netlify CLI (`netlify deploy --build`) so
+# dependencies are installed and functions are built — a plain drag-and-drop
+# of the zip only publishes static files and will NOT run the backend.
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = "npm install --no-audit --no-fund"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NETLIFY = "true"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["views/**", "src/**", "public/**", "server.js"]
+
+# Send every route that is not an existing static file to the Express function.
+# force = false  =>  static assets in publish/ are served first.
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = false
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"

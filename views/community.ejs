@@ -1,0 +1,6 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container">
+<div class="eyebrow">6,000+ members · 45+ campuses</div><h1>Community</h1><p class="muted">Member profiles ranked by recognition points earned in the platform. Contact details are never shown publicly.</p>
+<div class="table-wrap" style="margin-top:22px"><table><thead><tr><th>Member</th><th>College</th><th>Role</th><th>Points</th><th>Streak days</th><th></th></tr></thead>
+<tbody><% members.forEach(function(m){ %><tr><td><strong><%= m.name %></strong></td><td><%= m.college||'—' %></td><td><span class="badge silver"><%= m.role %></span></td><td><span class="badge"><%= m.pts %> pts</span></td><td><%= m.streak_days %></td><td><a href="/community/<%= m.id %>">Profile →</a></td></tr><% }); %></tbody></table></div>
+</div></section><%- include('partials/foot') %>

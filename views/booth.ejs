@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container" style="max-width:820px">
+<div class="eyebrow">Stage anxiety annihilator</div><h1>The 30-second Speaker Booth</h1>
+<p class="muted">Get a spontaneous topic, speak for 30 seconds, and save a real session record. Signed-in members’ sessions persist in the database and appear in their dashboard.</p>
+<div class="card" style="margin-top:22px;text-align:center">
+<p class="small muted" id="boothStatus" role="status">Microphone ready. Click Start Challenge to begin.</p>
+<p class="small" style="margin-bottom:4px"><strong>Your impromptu topic:</strong></p>
+<h2 id="boothTopic" style="font-size:1.3rem">Click Start Challenge to generate a topic…</h2>
+<div class="timer-face" id="boothTime" aria-live="polite">30s</div>
+<div class="booth-controls">
+<button class="btn btn-primary" id="boothStart" type="button">▶ Start Challenge</button>
+<button class="btn btn-ghost" id="boothPause" type="button">Pause</button>
+<button class="btn btn-ghost" id="boothReset" type="button">Reset</button>
+</div>
+<label for="boothTranscript">Live speech transcript <span class="muted">(auto-filled where the browser supports speech recognition; you may also type here)</span></label>
+<div class="transcript" id="boothTranscript" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Speech transcript">Listening for your speech… Start talking on your topic!</div>
+</div>
+<% if(locals.user){ %>
+<form method="post" action="/api/booth/session" style="margin-top:18px" class="card">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<input type="hidden" name="topic" id="boothTopicInput"><input type="hidden" name="duration" id="boothDurationInput">
+<input type="hidden" name="transcript" id="boothTranscriptInput">
+<p class="small muted">Saving stores topic, duration, transcript and a server-computed fluency score against your account.</p>
+<button class="btn btn-dark btn-block" type="submit">Save my booth session</button>
+</form>
+<% } else { %>
+<div class="empty" style="margin-top:18px"><h3>Save your progress</h3><p>Sign in to persist booth sessions and earn recognition for consistent practice.</p><a class="btn btn-primary btn-sm" href="/login">Sign in</a> <a class="btn btn-ghost btn-sm" href="/register">Join free</a></div>
+<% } %>
+</div></section>
+<script src="/assets/js/booth.js"></script>
+<%- include('partials/foot') %>

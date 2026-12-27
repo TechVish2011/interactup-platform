@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container">
+<div class="eyebrow">Consistency, rewarded</div><h1>Streak Arena</h1>
+<p class="muted" style="max-width:680px">Daily check-ins and verified recognition events build your public standing. Every point is calculated server-side and recorded in an auditable ledger. The leaderboard below is computed from real stored records, never hand-edited numbers.</p>
+<% if(locals.user){ %>
+<div class="card" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin:22px 0">
+<div><strong><%= user.name %></strong><br><span class="muted small"><%= myStreak.days %> day(s) checked in &middot; <%= myStreak.pts %> recognition points</span></div>
+<form method="post" action="/streak-arena/checkin"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-primary" type="submit">Check in today (+10 pts)</button></form>
+</div>
+<% } else { %><div class="empty" style="margin:22px 0"><p>Sign in to check in daily and climb the arena.</p><a class="btn btn-primary btn-sm" href="/login">Sign in</a></div><% } %>
+<% if(leaders.length>=3){ var order=[1,0,2]; %>
+<div class="podium" aria-label="Top three members"><% order.forEach(function(ix){ var m=leaders[ix]; %>
+<a class="pod pod-<%= ix+1 %>" href="/community/<%= m.id %>"><span class="pod-rank"><%= ix+1 %></span><span class="avatar avatar-lg" aria-hidden="true"><%= (m.name||'?').charAt(0).toUpperCase() %></span><strong><%= m.name %></strong><span class="badge"><%= m.pts %> pts</span></a>
+<% }); %></div>
+<% } %><div class="table-wrap"><table aria-label="Streak Arena leaderboard">
+<thead><tr><th>Rank</th><th>Member</th><th>College / Organisation</th><th>Points</th><th>Streak days</th><th>Certificates</th></tr></thead>
+<tbody><% leaders.forEach(function(m,i){ %><tr><td><strong><%= i+1 %></strong></td><td><a href="/community/<%= m.id %>"><%= m.name %></a></td><td><%= m.college||'-' %></td><td><span class="badge"><%= m.pts %> pts</span></td><td><%= m.streak_days %></td><td><%= m.certs %></td></tr><% }); %>
+<% if(!leaders.length){ %><tr><td colspan="6">No ranked members yet. Be the first to check in.</td></tr><% } %></tbody></table></div>
+<% if(locals.user&&history.length){ %><h2 style="margin-top:32px">Your points history</h2><div class="table-wrap"><table><thead><tr><th>Event</th><th>Points</th><th>Date</th></tr></thead><tbody><% history.forEach(function(h){ %><tr><td><%= h.reason %></td><td><%= h.points>0?'+':'' %><%= h.points %></td><td class="small"><%= h.created_at %></td></tr><% }); %></tbody></table></div><% } %>
+<div class="grid3" style="margin-top:28px">
+<article class="card"><span class="cat">Daily discipline</span><h3>Check in once a day</h3><p class="muted small">One check-in per calendar day (server-enforced). Duplicates are rejected at the database level.</p></article>
+<article class="card"><span class="cat">Recognition</span><h3>Points with provenance</h3><p class="muted small">Welcome, participation, streak and admin-awarded points each carry a reason and timestamp in the ledger.</p></article>
+<article class="card"><span class="cat">Certificates</span><h3>Verifiable achievements</h3><p class="muted small">Certificate codes can be checked by recruiters on the <a href="/certificates">verification page</a>.</p></article></div>
+</div></section><%- include('partials/foot') %>

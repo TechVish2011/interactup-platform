@@ -1,0 +1,5 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container"><div class="eyebrow">Community live archive</div><h1>Experiences</h1>
+<p class="muted">Masterclasses, mock presses, debate battles, immersions and offline networking chapters.</p>
+<% if(experiences.length){ %><div class="grid3" style="margin-top:24px"><% experiences.forEach(function(e){ %><article class="card"><span class="cat"><%= e.type %></span><h3><%= e.title %></h3><p class="muted"><%= e.summary %></p><a href="/experiences/<%= e.slug %>">Read →</a></article><% }); %></div><% } else { %><div class="empty">Experiences will appear once published.</div><% } %>
+</div></section><%- include('partials/foot') %>

@@ -1,0 +1,12 @@
+<%- include('../partials/head') %>
+<section class="section"><div class="container"><a href="/admin" class="small">← Admin dashboard</a><h1 style="margin-top:12px">Tasks &amp; Claims</h1>
+<div class="form-card" style="max-width:none;margin:0 0 24px"><h3>Publish a task</h3><form method="post" action="/admin/tasks"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<div class="field"><label for="tt">Title *</label><input id="tt" name="title" required></div>
+<div class="field"><label for="td">Description</label><textarea id="td" name="description" rows="3"></textarea></div>
+<div class="field"><label for="tp">Points on award</label><input id="tp" name="points" type="number" value="15" min="1" max="500"></div>
+<button class="btn btn-primary btn-sm" type="submit">Publish task</button></form></div>
+<h2>Published tasks</h2><div class="grid3"><% tasks.forEach(function(t){ %><article class="card"><span class="badge"><%= t.points %> pts</span><h3><%= t.title %></h3><p class="muted small"><%= t.description %></p></article><% }); %><% if(!tasks.length){ %><div class="empty">No tasks yet.</div><% } %></div>
+<h2 style="margin-top:28px">Member claims</h2><div class="table-wrap"><table><thead><tr><th>Member</th><th>Task</th><th>Status</th><th>Points</th><th>Action</th></tr></thead><tbody>
+<% claims.forEach(function(c){ %><tr><td><%= c.name %></td><td><%= c.title %></td><td><span class="badge"><%= c.status %></span></td><td><%= c.points %></td><td><% if(c.status==='Claimed'){ %><form method="post" action="/admin/tasks/<%= c.id %>/award"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-primary btn-sm" type="submit" data-confirm="Award points for this task?">Award points</button></form><% } else { %>Awarded<% } %></td></tr><% }); %>
+<% if(!claims.length){ %><tr><td colspan="5">No claims yet. Members claim tasks from their dashboard.</td></tr><% } %></tbody></table></div>
+</div></section><%- include('../partials/foot') %>

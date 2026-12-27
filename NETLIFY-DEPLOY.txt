@@ -1,0 +1,32 @@
+InteractUp on Netlify — deploy steps
+====================================
+
+IMPORTANT: Do NOT rely on simple drag-and-drop of this zip in the Netlify UI.
+Drag-and-drop only publishes static files; the login/backend would not run.
+Use one of these instead (both use the netlify.toml in this zip):
+
+Option A — Git (recommended)
+1. Push this folder to a GitHub repo.
+2. Netlify: Add new site > Import from Git > pick the repo.
+3. Build settings are read from netlify.toml automatically.
+   - Build command: npm install --no-audit --no-fund
+   - Publish directory: public   Functions: netlify/functions
+4. Deploy. Site env defaults: NODE_VERSION=22.
+
+Option B — Netlify CLI
+  npm i -g netlify-cli
+  unzip interactup-netlify.zip && cd interactup-netlify (folder)
+  netlify deploy --build --prod
+
+After deploy, sign in with the seeded admin (admin@interactup.in / Admin@123456)
+and change it. Set ADMIN_EMAIL / ADMIN_PASSWORD in Site settings > Environment
+variables BEFORE first deploy if you want different credentials.
+
+Known Netlify limitation
+------------------------
+On Netlify the SQLite database lives in /tmp, which is ephemeral: data can
+reset when a function container is recycled. Pages, login and features work,
+but registrations/points may not persist long-term. For permanent data, move
+to hosted PostgreSQL (Neon/Turso/Supabase free tiers) — schema is in src/db.js
+and is portable 1:1. For a zero-change permanent deployment of the exact same
+code, use Render/Railway instead (they run server.js directly).

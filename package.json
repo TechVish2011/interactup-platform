@@ -1,0 +1,20 @@
+{
+  "name": "interactup-platform",
+  "version": "1.0.0",
+  "description": "InteractUp — premium full-stack community platform (Node, Express, SQLite)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/seed.js",
+    "test": "node tests/run-tests.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "serverless-http": "^4.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<section class="section"><div class="container"><div class="form-card">
+<div class="eyebrow">For HR, colleges &amp; recruiters</div><h1>Verify a Certificate</h1>
+<p class="muted small">Enter the exact unique Certificate ID (for example <code>IU-CERT-2026-0001</code>). Name search is disabled to avoid duplicate-name confusion.</p>
+<form method="post" action="/certificates/verify"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<div class="field"><label for="code">Certificate ID *</label><input id="code" name="code" required value="<%= code||'' %>" placeholder="IU-CERT-2026-0001" style="text-transform:uppercase"></div>
+<button class="btn btn-primary btn-block" type="submit">Verify certificate</button></form>
+<% if(typeof notFound!=='undefined'&&notFound){ %><div class="alert alert-errors" style="margin-top:18px" role="alert">No certificate with that ID was found. Please check the code exactly as printed.</div><% } %>
+<% if(result){ %><div class="card" style="margin-top:18px;border-color:var(--gold)"><span class="badge">✓ Verified · Active</span><h3 style="margin-top:10px">Certificate of Achievement</h3><p><strong><%= result.holder %></strong><br><span class="muted small"><%= result.org %></span></p><p class="small"><%= result.event_name %></p><p class="small muted">Issued: <%= result.issued %> · Verification ID: <code><%= result.code %></code> · Issuer: InteractUp Community</p></div><% } %>
+</div></div></section><%- include('partials/foot') %>

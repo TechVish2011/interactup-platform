@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= typeof title!=='undefined'?title+' · InteractUp':'InteractUp' %></title>
+<meta name="theme-color" content="#FBF8F1">
+<meta name="description" content="InteractUp — a free global public speaking, debate and leadership community for students and professionals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+<link rel="stylesheet" href="/assets/css/app.css?v=10">
+</head>
+<body>
+<div id="preloader" aria-hidden="true">
+  <img class="pre-logo" src="/assets/images/logo.svg" alt="">
+  <div class="pre-word">INTERACT<span>UP</span></div>
+  <div class="pre-tag">Accelerating Potential</div>
+  <div class="pre-bar"><div class="pre-bar-fill"></div></div>
+  <div class="pre-load">Loading your stage…</div>
+</div>
+<% if(locals.flash){ %><div class="flash" role="status"><%= flash %></div><% } %>
+<a class="skip-link" href="#main">Skip to content</a>
+<%
+  var P = locals.path || '/';
+  function on(prefixes){ return prefixes.some(function(x){ return x==='/' ? P==='/' : (P===x || P.indexOf(x+'/')===0); }) ? ' active' : ''; }
+%>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/" aria-label="InteractUp home">
+      <img class="logo-img" src="/assets/images/logo.svg" alt="InteractUp logo" width="46" height="46">
+      <span><span class="logo-word">INTERACT<span>UP</span></span><span class="logo-tag">Accelerating Potential</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <a href="/" class="nav-link<%= on(['/']) %>">Home</a>
+      <div class="nav-group">
+        <button type="button" class="nav-link nav-drop<%= on(['/about','/initiatives','/projects','/experiences']) %>" aria-expanded="false" aria-haspopup="true">Explore <i aria-hidden="true">▾</i></button>
+        <div class="nav-menu">
+          <a href="/initiatives"><b>Initiatives</b><small>Circles, batches &amp; programs</small></a>
+          <a href="/projects"><b>Live Projects</b><small>Real pan-India execution</small></a>
+          <a href="/experiences"><b>Experiences</b><small>Stories from the floor</small></a>
+          <a href="/about"><b>About us</b><small>Mission, team &amp; story</small></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-link nav-drop<%= on(['/speaker-booth','/streak-arena']) %>" aria-expanded="false" aria-haspopup="true">Practice <i aria-hidden="true">▾</i></button>
+        <div class="nav-menu">
+          <a href="/speaker-booth"><b>Speaker Booth</b><small>30-second impromptu challenge</small></a>
+          <a href="/streak-arena"><b>Streak Arena</b><small>Daily check-ins &amp; leaderboard</small></a>
+        </div>
+      </div>
+      <a href="/community" class="nav-link<%= on(['/community']) %>">Community</a>
+      <a href="/certificates" class="nav-link<%= on(['/certificates']) %>">Verify</a>
+      <a href="/contact" class="nav-link<%= on(['/contact']) %>">Contact</a>
+      <div class="nav-cta nav-cta-mobile">
+        <% if(locals.user){ %><a class="btn btn-ghost btn-sm" href="<%= user.role==='admin'?'/admin':'/dashboard' %>">Dashboard</a>
+        <% } else { %><a class="btn btn-ghost btn-sm" href="/login">Sign in</a><a class="btn btn-primary btn-sm" href="/register">Join free</a><% } %>
+      </div>
+    </nav>
+    <div class="nav-cta">
+      <% if(locals.user){ %>
+        <a class="btn btn-ghost btn-sm" href="<%= user.role==='admin'?'/admin':'/dashboard' %>"><span class="avatar" aria-hidden="true"><%= (user.name||'?').charAt(0).toUpperCase() %></span><%= user.role==='admin'?'Admin':'Dashboard' %></a>
+        <form method="post" action="/logout" style="display:inline"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-dark btn-sm" type="submit">Sign out</button></form>
+      <% } else { %>
+        <a class="btn btn-ghost btn-sm" href="/login">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="/register">Join free</a>
+      <% } %>
+    </div>
+  </div>
+</header><main id="main">
