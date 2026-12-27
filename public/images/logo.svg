@@ -1,19 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="InteractUp logo">
-  <title>InteractUp</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3B5BDB"/>
-      <stop offset="1" stop-color="#7C3AED"/>
+    <linearGradient id="iuBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D1746"/>
+      <stop offset="1" stop-color="#0B091D"/>
     </linearGradient>
-    <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    <linearGradient id="iuBeam" x1="16" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B99CFF"/>
+      <stop offset="1" stop-color="#FF9A4D"/>
     </linearGradient>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="url(#g)"/>
-  <circle cx="60" cy="60" r="56" fill="url(#hl)"/>
-  <circle cx="60" cy="60" r="48" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.5"/>
-  <text x="60" y="68" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="42" font-weight="700" letter-spacing="1" fill="#FFFFFF">IU</text>
-  <path d="M30 80 Q60 98 90 80" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="90" cy="27" r="4.5" fill="#FFFFFF"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#iuBg)" stroke="url(#iuBeam)" stroke-opacity=".45" stroke-width="2"/>
+  <rect x="17" y="22" width="6.5" height="24" rx="3.25" fill="#F8F6FF"/>
+  <circle cx="20.25" cy="15.25" r="3.5" fill="#FF9A4D"/>
+  <path d="M31 22v14.5c0 5.4 4.1 9.5 9.5 9.5s9.5-4.1 9.5-9.5V22" stroke="url(#iuBeam)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M15 51.5c10 2.8 24 2.8 34 0" stroke="#FF9A4D" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
 </svg>

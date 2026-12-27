@@ -3,7 +3,7 @@ const { db, audit } = require('../db');
 const { hashPassword, verifyPassword, createSession, destroySession } = require('../auth');
 const { clean, flash, rateLimit, requireAuth } = require('../middleware');
 
-router.get('/register',(req,res)=>{ if(req.user) return res.redirect('/dashboard'); res.render('register',{title:'Create account',errors:[],form:{}}); });
+router.get('/register',(req,res)=>{ if(req.user) return res.redirect('/dashboard'); res.render('register',{noOnboarding:true,title:'Create account',errors:[],form:{}}); });
 router.post('/register', rateLimit(10,60000), async (req,res)=>{
   const name=clean(req.body.name,120), email=clean(req.body.email,160).toLowerCase(), college=clean(req.body.college,160);
   const pw=String(req.body.password||''), pw2=String(req.body.password2||'');
@@ -13,7 +13,7 @@ router.post('/register', rateLimit(10,60000), async (req,res)=>{
   if(pw.length<8) errors.push('Password must be at least 8 characters.');
   if(pw!==pw2) errors.push('Passwords do not match.');
   if((await db.prepare('SELECT id FROM users WHERE email=?').get(email))) errors.push('An account with this email already exists. Please sign in.');
-  if(errors.length) return res.status(400).render('register',{title:'Create account',errors,form:{name,email,college}});
+  if(errors.length) return res.status(400).render('register',{noOnboarding:true,title:'Create account',errors,form:{name,email,college}});
   const r=(await db.prepare('INSERT INTO users(email,password_hash,name,college) VALUES(?,?,?,?)').run(email,hashPassword(pw),name,college));
   const uid=Number(r.lastInsertRowid);
   (await db.prepare('INSERT INTO points_ledger(user_id,points,kind,reason) VALUES(?,?,?,?)').run(uid,10,'welcome','Welcome points for joining InteractUp'));
@@ -23,12 +23,12 @@ router.post('/register', rateLimit(10,60000), async (req,res)=>{
   flash(res,'Welcome to InteractUp. Your account is ready.');
   res.redirect('/dashboard');
 });
-router.get('/login',(req,res)=>{ if(req.user) return res.redirect(req.user.role==='admin'?'/admin':'/dashboard'); res.render('login',{title:'Sign in',errors:[],form:{}}); });
+router.get('/login',(req,res)=>{ if(req.user) return res.redirect(req.user.role==='admin'?'/admin':'/dashboard'); res.render('login',{noOnboarding:true,title:'Sign in',errors:[],form:{}}); });
 router.post('/login', rateLimit(12,60000), async (req,res)=>{
   const email=clean(req.body.email,160).toLowerCase(), pw=String(req.body.password||'');
   const user=(await db.prepare('SELECT * FROM users WHERE email=?').get(email));
   if(!user || !verifyPassword(pw,user.password_hash)){
-    return res.status(401).render('login',{title:'Sign in',errors:['Invalid email or password. Please check your details and try again.'],form:{email}});
+    return res.status(401).render('login',{noOnboarding:true,title:'Sign in',errors:['Invalid email or password. Please check your details and try again.'],form:{email}});
   }
   const token=(await createSession(user.id));
   res.setHeader('Set-Cookie',`iu_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${7*86400}${process.env.NODE_ENV==='production'?'; Secure':''}`);

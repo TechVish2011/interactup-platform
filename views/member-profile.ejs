@@ -1,8 +1,37 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container" style="max-width:820px"><a href="/community" class="small">← Community</a>
-<h1 style="margin-top:14px"><%= member.name %></h1><div class="gold-rule"></div>
-<p><span class="badge"><%= member.pts %> recognition points</span> <span class="badge silver"><%= member.streak %> streak day(s)</span> <span class="badge dark"><%= member.role %></span></p>
-<p class="muted"><%= member.college||'' %></p><p><%= member.bio||'This member has not added a bio yet.' %></p>
-<h2 style="margin-top:24px">Initiatives</h2>
-<% if(member.initiatives.length){ %><ul><% member.initiatives.forEach(function(i){ %><li><%= i.title %></li><% }); %></ul><% } else { %><div class="empty">No initiative participation recorded yet.</div><% } %>
-<p class="muted small" style="margin-top:16px">Member since <%= member.created_at %></p></div></section><%- include('partials/foot') %>
+<section class="stage-head"><div class="container container--narrow">
+  <a class="back-link" href="/community"><%- include('partials/icon',{name:'arrow-left'}) %> Community</a>
+  <div class="committee-card">
+    <span class="avatar avatar-lg" aria-hidden="true"><%= (member.name||'?').charAt(0).toUpperCase() %></span>
+    <div>
+      <h1><%= member.name %></h1>
+      <% if(member.college){ %><p class="lead u-mb8"><%= member.college %></p><% } %>
+      <div class="badge-row u-mb0">
+        <span class="badge amber"><%= member.pts %> recognition points</span>
+        <span class="badge"><%= member.streak %> <%= member.streak===1?'streak day':'streak days' %></span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="container container--narrow">
+  <div class="card">
+    <h2>About</h2>
+    <p class="measure"><%= member.bio||'This member has not added a bio yet.' %></p>
+    <% if(member.linkedin || member.hasPortfolio){ %>
+    <div class="btn-row u-mt16">
+      <% if(member.hasPortfolio){ %><a class="btn btn-primary btn-sm" href="/portfolio/<%= member.id %>"><%- include('partials/icon',{name:'award'}) %> Verified portfolio</a><% } %>
+      <% if(member.linkedin && /^https?:\/\//i.test(member.linkedin)){ %><a class="btn btn-ghost btn-sm" href="<%= member.linkedin %>" target="_blank" rel="noopener">LinkedIn <%- include('partials/icon',{name:'external'}) %></a><% } %>
+    </div>
+    <% } %>
+
+    <h2 class="u-mt28">Initiatives</h2>
+    <% if(member.initiatives.length){ %>
+      <ul class="clean-list"><% member.initiatives.forEach(function(i){ %><li><a href="/initiatives/<%= i.slug %>"><%= i.title %></a><span class="badge ok">Joined</span></li><% }); %></ul>
+    <% } else { %>
+      <div class="empty"><p class="u-mb0">No initiative participation recorded yet.</p></div>
+    <% } %>
+    <p class="muted small u-mt22 u-mb0">Member since <%= fmtDate(member.created_at) %></p>
+  </div>
+</div></section>
+<%- include('partials/foot') %>

@@ -1,18 +1,24 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container">
+<section class="page-head"><div class="container">
   <div class="eyebrow">37-second walkthrough</div>
   <h1>What is InteractUp?</h1>
-  <p class="muted">InteractUp is a community for practicing public speaking, debate, interviews, and leadership. See what you can do on your first visit.</p>
+  <p class="lead">A quick narrated look at how students, campuses and professionals practise speaking, join chapters and ship live projects.</p>
+</div></section>
+
+<section class="section"><div class="container">
   <div class="grid2 watch-layout">
     <div class="card watch-player">
       <%- include('partials/explainer-video', {videoId:'explainerVideo'}) %>
-      <p class="small muted" id="videoDescription">Narrated in English. Read the transcript on this page.</p>
-      <p><a href="/assets/media/interactup-explainer-motion.mp4" download="interactup-explainer.mp4">Download the MP4</a></p>
+      <p class="small muted" id="videoDescription">Narrated in English with on-screen captions. Full written transcript beside the player.</p>
+      <a class="btn btn-ghost btn-sm" href="/assets/media/interactup-explainer-motion.mp4" download="interactup-explainer.mp4"><%- include('partials/icon',{name:'download'}) %> Download the MP4</a>
     </div>
     <div class="card">
       <h2>Video transcript</h2>
       <%- include('partials/explainer-transcript') %>
-      <a class="btn btn-primary" href="/practice-lab">Try the Practice Lab</a>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/practice-lab">Try the Practice Lab <%- include('partials/icon',{name:'arrow-right'}) %></a>
+        <a class="btn btn-ghost" href="/speaker-booth">Open Speaker Booth</a>
+      </div>
     </div>
   </div>
 </div></section>

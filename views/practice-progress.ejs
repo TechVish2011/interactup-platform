@@ -1,22 +1,41 @@
 <%- include('partials/head') %>
+<section class="page-head"><div class="container">
+  <div class="stage-head-row">
+    <div>
+      <div class="eyebrow">Practice progress</div>
+      <h1>Build a speaking habit</h1>
+      <p class="lead">Track takes saved locally in the <a href="/speaker-booth">Speaker Booth</a>, set a weekly rehearsal target and export your data anytime.</p>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/speaker-booth"><%- include('partials/icon',{name:'mic'}) %> Record a take</a>
+  </div>
+</div></section>
+
 <section class="section"><div class="container">
-  <div class="eyebrow">Practice progress</div><h1>Build a practice habit</h1>
-  <p class="muted">Review takes you saved locally in the <a href="/speaker-booth">Speaker Booth</a>. These tools work in this browser.</p>
   <div class="grid2">
-    <section class="card">
-      <h2>This week</h2>
-      <form id="goalForm"><label for="weeklyGoal">Weekly rehearsal target</label><input id="weeklyGoal" type="number" min="1" max="20" value="3" required><button type="submit" class="btn btn-primary">Save target</button></form>
-      <p id="practiceSummary" role="status"></p>
-      <p id="practiceAdvice"></p>
-      <button type="button" id="exportPractice" class="btn btn-ghost">Export local practice data</button>
+    <section class="card card--flex">
+      <div class="card-body">
+        <h2>This week</h2>
+        <form id="goalForm" class="u-mb16">
+          <div class="field"><label for="weeklyGoal">Weekly rehearsal target</label><input id="weeklyGoal" type="number" min="1" max="20" value="3" required></div>
+          <button type="submit" class="btn btn-primary btn-sm">Save target</button>
+        </form>
+        <div class="track-progress"><span id="weeklyProgress"></span></div>
+        <p id="practiceSummary" role="status"><strong></strong></p>
+        <p id="practiceAdvice" class="muted small"></p>
+      </div>
+      <div class="u-mt16">
+        <button type="button" id="exportPractice" class="btn btn-ghost btn-sm"><%- include('partials/icon',{name:'download'}) %> Export local practice data</button>
+      </div>
     </section>
+
     <section class="card">
       <h2>Practice calendar</h2>
-      <label for="practiceMonth">Month</label><input type="month" id="practiceMonth">
-      <p id="calendarCount" role="status"></p>
+      <div class="field"><label for="practiceMonth">Month</label><input type="month" id="practiceMonth"></div>
+      <p id="calendarCount" class="small muted" role="status"></p>
+      <ul class="weekday-row" aria-hidden="true"><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li><li>Sun</li></ul>
       <ol class="practice-calendar" id="practiceCalendar" aria-label="Days and rehearsal counts"></ol>
     </section>
   </div>
 </div></section>
-<script src="/assets/js/practice-progress.js"></script>
+<script src="/assets/js/practice-progress.js?v=2"></script>
 <%- include('partials/foot') %>

@@ -1,4 +1,24 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container"><div class="eyebrow">Verified work</div><h1><%= member.name %></h1><p class="muted">Projects this member chose to publish after an InteractUp administrator marked them completed.</p>
-<div class="grid3"><% items.forEach(item=>{ %><article class="card"><span class="badge">Verified completion</span><h2><%= item.title %></h2></article><% }); %></div></div></section>
+<section class="stage-head"><div class="container">
+  <div class="eyebrow">Verified work</div>
+  <h1><%= member.name %></h1>
+  <p class="lead">Completed InteractUp live projects that this member has chosen to publish publicly.</p>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="grid3">
+    <% items.forEach(item=>{ %>
+    <article class="card card--flex">
+      <div class="card-body">
+        <span class="badge ok u-mb8"><%- include('partials/icon',{name:'shield'}) %> Verified completion</span>
+        <h2><%= item.title %></h2>
+        <% if(item.summary){ %><p class="muted small u-mb0"><%= item.summary %></p><% } %>
+      </div>
+      <% if(item.category || item.city){ %>
+      <div class="card-foot"><span class="small muted"><%= [item.category, item.city].filter(Boolean).join(' · ') %></span></div>
+      <% } %>
+    </article>
+    <% }); %>
+  </div>
+</div></section>
 <%- include('partials/foot') %>

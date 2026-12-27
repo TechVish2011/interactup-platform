@@ -3,20 +3,37 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4><img class="logo-img logo-img-sm" src="/assets/images/logo.svg" alt="" width="34" height="34"> InteractUp</h4>
-        <p class="small">A global community of student builders and creative minds, upskilling, networking and growing beyond limits — across 6,000+ members and 45+ campuses.</p>
-        <p class="small"><a href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/interactup/" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">WhatsApp Community</a></p>
+        <h4><img class="logo-img logo-img-sm" src="/assets/images/logo.svg?v=2" alt="" width="32" height="32"> InteractUp</h4>
+        <p class="small">A free community where students, campuses, companies and builders practise speaking in public, run real projects and earn verifiable recognition.</p>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener">LinkedIn <%- include('icon',{name:'external'}) %></a>
+          <a href="https://www.instagram.com/interactup/" target="_blank" rel="noopener">Instagram <%- include('icon',{name:'external'}) %></a>
+          <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">WhatsApp <%- include('icon',{name:'external'}) %></a>
+        </div>
       </div>
-      <div><h4>Platform</h4><a href="/about">About</a><a href="/initiatives">Initiatives</a><a href="/projects">Live Projects</a><a href="/experiences">Experiences</a><a href="/community">Community</a></div>
-      <div><h4>Compete &amp; Practice</h4><a href="/speaker-booth">Speaker Booth</a><a href="/streak-arena">Streak Arena</a><a href="/certificates">Verify Certificate</a><a href="/contact">Contact &amp; Enquiries</a></div>
-      <div><h4>Members</h4><a href="/register">Join free</a><a href="/login">Sign in</a><a href="/dashboard">My Dashboard</a><% if(locals.user&&user.role==='admin'){ %><a href="/admin">Admin Dashboard</a><% } %></div>
+      <div><h4>Platform</h4><a href="/about">About</a><a href="/initiatives">Initiatives</a><a href="/projects">Live Projects</a><a href="/chapters">Campus Chapters</a><a href="/experiences">Experiences</a><a href="/community">Community</a></div>
+      <div><h4>Practice</h4><a href="/speaker-booth">Speaker Booth</a><a href="/practice-lab">Practice Lab</a><a href="/learning-tracks">Learning Tracks</a><a href="/streak-arena">Streak Arena</a><a href="/certificates">Verify Certificate</a></div>
+      <div><h4>Members</h4><a href="/circle-finder">Circle Finder</a><a href="/register">Join free</a><a href="/login">Sign in</a><a href="/dashboard">My Dashboard</a><a href="/contact">Contact &amp; Partnerships</a><% if(locals.user&&user.role==='admin'){ %><a href="/admin">Admin Dashboard</a><% } %></div>
     </div>
     <hr class="footer-rule">
-    <p class="small">© 2026 InteractUp Community. All rights reserved. Created for students and builders.</p>
+    <div class="footer-bottom small">
+      <span>© 2026 InteractUp Community. Free forever for students and builders.</span>
+      <a href="/watch">Watch 37-second overview</a>
+    </div>
   </div>
 </footer>
+<dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+  <h3 id="confirmTitle">Please confirm</h3>
+  <p id="confirmMessage" class="muted"></p>
+  <div class="btn-row">
+    <button type="button" class="btn btn-ghost btn-sm" id="confirmCancel">Cancel</button>
+    <button type="button" class="btn btn-primary btn-sm" id="confirmOk">Confirm</button>
+  </div>
+</dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/assets/js/main.js?v=5"></script>
+<script src="/assets/js/particles.js?v=2" defer></script>
+<script src="/assets/js/cursor.js?v=1" defer></script>
+<script src="/assets/js/main.js?v=7"></script>
 <% if(typeof extraScript!=='undefined'&&extraScript){ %><script src="<%= extraScript %>"></script><% } %>
 </body>
 </html>

@@ -1,17 +1,47 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container" style="max-width:820px">
-<div class="eyebrow">About InteractUp</div><h1>Accelerating potential, together.</h1><div class="gold-rule"></div>
-<p style="font-size:1.1rem" class="muted">InteractUp is a free global public-speaking, debate and leadership community built for students across every discipline — Engineering, Medical, Law, Management, Commerce, Arts and Sciences — alongside working professionals and founders.</p>
-<div class="stats-row" style="margin:28px 0">
-<div class="stat"><b data-count="<%= stats.members %>">0</b><span>Members</span></div>
-<div class="stat"><b data-count="45">0</b><span>Campuses</span></div>
-<div class="stat"><b data-count="<%= stats.initiatives %>">0</b><span>Initiatives</span></div>
-<div class="stat"><b data-count="<%= stats.projects %>">0</b><span>Project tracks</span></div></div>
-<h2>What we do</h2>
-<p class="muted">Weekly fluency batches and impromptu debates eliminate stage fear. Live pan-India projects — mystery audits, stock audits, fixed-asset verification and market research — put students inside real corporate execution. Invite-only Mind Nutrients sessions teach valuations, AI workflows and strategy. Connect Circle and InteractUp Social build friendship, wellbeing and community care. InteractUp International connects delegates globally.</p>
-<h2>National Core Committee</h2>
-<div class="grid2"><% committee.forEach(function(c){ %><article class="card"><span class="badge dark"><%= c.tenure %></span><h3 style="margin-top:8px"><%= c.name %></h3><p class="muted small"><%= c.role %> — <%= c.bio %></p></article><% }); %>
-<% if(!committee.length){ %><div class="empty">Committee profiles are being curated.</div><% } %></div>
-<p style="margin-top:28px"><a class="btn btn-primary" href="/initiatives">Explore initiatives</a> <a class="btn btn-ghost" href="/contact">Partner with us</a></p>
+<section class="stage-head stage-head--mic"><div class="container container--narrow">
+  <div class="eyebrow">About InteractUp</div>
+  <h1>Accelerating potential, together.</h1>
+  <p class="lead">A free public-speaking, debate and leadership community built for students across every discipline alongside working professionals and founders.</p>
+</div></section>
+
+<section class="section"><div class="container container--narrow">
+  <div class="stats-row u-mt8">
+    <div class="stat"><b data-count="<%= stats.members %>"><%= stats.members %></b><span>Member profiles</span></div>
+    <div class="stat"><b data-count="<%= stats.campuses %>"><%= stats.campuses %></b><span>Campus chapters</span></div>
+    <div class="stat"><b data-count="<%= stats.initiatives %>"><%= stats.initiatives %></b><span>Open initiatives</span></div>
+    <div class="stat"><b data-count="<%= stats.projects %>"><%= stats.projects %></b><span>Live project tracks</span></div>
+  </div>
+
+  <h2>What we do</h2>
+  <p class="muted measure">Weekly fluency batches and impromptu debates help members move past stage fear in small, supportive rooms. Pan-India live projects — mystery audits, stock audits, fixed-asset verification and market research — place students inside real corporate execution.</p>
+  <p class="muted measure">Invite-only Mind Nutrients circles break down valuations, AI workflows and practical strategy. Connect Circle and InteractUp Social nurture honest friendships, mentorship and community impact, while InteractUp International connects student delegates across borders.</p>
+
+  <div class="gold-rule"></div>
+  <h2>National Core Committee</h2>
+  <div class="grid2 u-mt16">
+    <% committee.forEach(function(c){ %>
+    <article class="card committee-card">
+      <span class="avatar avatar-lg" aria-hidden="true"><%= c.initials || (c.name||'?').slice(0,2).toUpperCase() %></span>
+      <div>
+        <div class="badge-row u-mb8"><span class="badge dark"><%= c.tenure %></span><span class="badge silver"><%= c.role %></span></div>
+        <h3><%= c.name %></h3>
+        <p class="muted small u-mb0"><%= c.bio %></p>
+      </div>
+    </article>
+    <% }); %>
+    <% if(!committee.length){ %><div class="empty">Committee profiles are being curated.</div><% } %>
+  </div>
+
+  <div class="stage-cta u-mt36">
+    <div>
+      <h3>Want to join a circle or partner with us?</h3>
+      <p>Explore open initiatives or start a campus chapter conversation with the team.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/initiatives">Explore initiatives</a>
+      <a class="btn btn-ghost" href="/contact">Partner with us</a>
+    </div>
+  </div>
 </div></section>
 <%- include('partials/foot') %>

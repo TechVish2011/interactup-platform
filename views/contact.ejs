@@ -1,14 +1,30 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container"><div class="form-card">
-<div class="eyebrow">We reply within community hours</div><h1>Contact InteractUp</h1>
-<p class="muted small">For college chapters, partnerships, live projects and general enquiries. Your message is stored securely and reviewed by administrators.</p>
-<% if(typeof errors!=='undefined'&&errors.length){ %><div class="alert alert-errors" role="alert"><ul style="margin:0;padding-left:18px"><% errors.forEach(function(e){ %><li><%= e %></li><% }); %></ul></div><% } %>
-<form method="post" action="/contact" novalidate>
-<input type="hidden" name="_csrf" value="<%= csrfToken %>">
-<div class="field"><label for="name">Full name *</label><input id="name" name="name" required value="<%= typeof form!=='undefined'&&form?form.name||'':'' %>"></div>
-<div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required value="<%= typeof form!=='undefined'&&form?form.email||'':'' %>"></div>
-<div class="field"><label for="subject">Subject *</label><input id="subject" name="subject" required value="<%= typeof form!=='undefined'&&form?form.subject||'':'' %>"></div>
-<div class="field"><label for="message">Message *</label><textarea id="message" name="message" rows="6" required><%= typeof form!=='undefined'&&form?form.message||'':'' %></textarea></div>
-<button class="btn btn-primary btn-block" type="submit">Send enquiry</button></form>
-<p class="small muted" style="margin-top:16px">Also on <a href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">WhatsApp</a>.</p>
-</div></div></section><%- include('partials/foot') %>
+<section class="section"><div class="container auth-wrap">
+  <aside class="auth-side" aria-label="Partnership and enquiry options">
+    <div class="eyebrow">Start a conversation</div>
+    <h2>Bring InteractUp to your campus or team.</h2>
+    <p class="muted">Whether you’re proposing a student chapter, sponsoring a speaking league or scoping a pan-India live project, write to us directly.</p>
+    <ul class="tick-list">
+      <li><span class="tick-ico"><%- include('partials/icon',{name:'check'}) %></span><span><b>College chapters</b> — host debates, JAM rooms and speaking workshops</span></li>
+      <li><span class="tick-ico"><%- include('partials/icon',{name:'check'}) %></span><span><b>Corporate partners</b> — sponsor events or run field research cohorts</span></li>
+      <li><span class="tick-ico"><%- include('partials/icon',{name:'check'}) %></span><span><b>Mentors &amp; speakers</b> — lead an InspireTalk or Mind Nutrients session</span></li>
+    </ul>
+    <p class="small muted">Also reachable on <a href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </aside>
+
+  <div class="form-card">
+    <div class="eyebrow">Direct enquiry</div>
+    <h1>Contact InteractUp</h1>
+    <p class="muted small">Messages go straight to the InteractUp coordination team.</p>
+    <% if(typeof errors!=='undefined'&&errors.length){ %><div class="alert alert-errors" role="alert"><ul><% errors.forEach(function(e){ %><li><%= e %></li><% }); %></ul></div><% } %>
+    <form method="post" action="/contact" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="field"><label for="name">Full name *</label><input id="name" name="name" required placeholder="Your full name" value="<%= typeof form!=='undefined'&&form?form.name||'':'' %>"></div>
+      <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required placeholder="you@example.com" value="<%= typeof form!=='undefined'&&form?form.email||'':'' %>"></div>
+      <div class="field"><label for="subject">Subject *</label><input id="subject" name="subject" required placeholder="Campus chapter, sponsorship, live project…" value="<%= typeof form!=='undefined'&&form?form.subject||'':'' %>"></div>
+      <div class="field"><label for="message">Message *</label><textarea id="message" name="message" rows="5" required placeholder="Share a quick overview of what you’re planning and your timeline."><%= typeof form!=='undefined'&&form?form.message||'':'' %></textarea></div>
+      <button class="btn btn-primary btn-block" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</div></section>
+<%- include('partials/foot') %>

@@ -1,8 +1,44 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container"><p><a href="/admin">← Administrator dashboard</a></p><h1>Manage Opportunities</h1>
-<section class="card"><h2>Project filters</h2><% projects.forEach(project=>{ %><form class="partner-form" method="post" action="/opportunity-management/project/<%= project.id %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><h3><%= project.title %></h3><div class="grid3">
-<% [['skill','Skill',skills],['commitment','Weekly commitment',commitments],['format','Format',formats]].forEach(([key,label,options])=>{ %><div class="field"><label for="<%= key %>-<%= project.id %>"><%= label %></label><select required name="<%= key %>" id="<%= key %>-<%= project.id %>"><option value="">Choose</option><% options.forEach(value=>{ %><option <%= project[key]===value?'selected':'' %>><%= value %></option><% }); %></select></div><% }); %>
-</div><button class="btn btn-ghost btn-sm" type="submit">Save filters</button></form><% }); %></section>
-<section class="card partner-form"><h2>Project applications</h2><% if(!applications.length){ %><p>No applications yet.</p><% } %>
-<% applications.forEach(a=>{ %><article class="action-row"><div><h3><%= a.title %> · <%= a.name %></h3><p><%= a.note %></p></div><form method="post" action="/opportunity-management/application/<%= a.id %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><label for="opportunity-<%= a.id %>">Status</label><select id="opportunity-<%= a.id %>" name="status"><% applicationStatuses.forEach(s=>{ %><option <%= s===a.status?'selected':'' %>><%= s %></option><% }); %></select><button class="btn btn-ghost" type="submit">Update</button></form></article><% }); %></section>
-</div></section><%- include('partials/foot') %>
+<section class="page-head"><div class="container">
+  <a class="back-link" href="/admin"><%- include('partials/icon',{name:'arrow-left'}) %> Admin dashboard</a>
+  <div class="eyebrow">Operations</div>
+  <h1>Manage Opportunities</h1>
+  <p class="lead">Configure live project filter metadata and review member applications.</p>
+</div></section>
+
+<section class="section"><div class="container">
+  <section class="card">
+    <h2>Project filters</h2>
+    <div class="list-stack">
+      <% projects.forEach(project=>{ %>
+      <form class="list-item" method="post" action="/opportunity-management/project/<%= project.id %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <h3 class="u-mb8"><%= project.title %></h3>
+        <div class="grid3">
+          <% [['skill','Skill',skills],['commitment','Weekly commitment',commitments],['format','Format',formats]].forEach(([key,label,options])=>{ %>
+          <div class="field"><label for="<%= key %>-<%= project.id %>"><%= label %></label><select required name="<%= key %>" id="<%= key %>-<%= project.id %>"><option value="">Choose</option><% options.forEach(value=>{ %><option <%= project[key]===value?'selected':'' %>><%= value %></option><% }); %></select></div>
+          <% }); %>
+        </div>
+        <button class="btn btn-ghost btn-sm u-mt12" type="submit">Save filters</button>
+      </form>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="card partner-form">
+    <h2>Project applications</h2>
+    <% if(!applications.length){ %><p class="muted u-mb0">No applications yet.</p><% } %>
+    <% applications.forEach(a=>{ %>
+    <article class="action-row">
+      <div><h3><%= a.title %> · <%= a.name %></h3><p class="small muted"><%= a.note %></p></div>
+      <form class="inline-form" method="post" action="/opportunity-management/application/<%= a.id %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label class="sr-only" for="opportunity-<%= a.id %>">Status</label>
+        <select id="opportunity-<%= a.id %>" name="status"><% applicationStatuses.forEach(s=>{ %><option <%= s===a.status?'selected':'' %>><%= s %></option><% }); %></select>
+        <button class="btn btn-ghost btn-sm" type="submit">Update</button>
+      </form>
+    </article>
+    <% }); %>
+  </section>
+</div></section>
+<%- include('partials/foot') %>

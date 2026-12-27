@@ -1,16 +1,16 @@
 (() => {
   const drills = {
     'Public speaking': [
-      'Introduce yourself without mentioning your job or school.', 'Open a talk with a question the audience can answer silently.', 'Explain a hobby using a three-step structure.', 'Tell a story that starts in the middle of the action.', 'Describe a place using three senses.', 'Sum up a talk in one sentence worth remembering.', 'Explain a difficult idea using an everyday object.', 'Deliver the same opening in a formal and a conversational tone.', 'Describe a setback and what you changed afterward.', 'End a talk with one action the audience can take today.'
+      'Introduce yourself without mentioning your job or college.', 'Open a talk with a question the audience can answer silently.', 'Explain a hobby using a three-step structure.', 'Tell a story that starts in the middle of the action.', 'Describe a place using three senses.', 'Sum up a talk in one sentence worth remembering.', 'Explain a difficult idea using an everyday object.', 'Deliver the same opening in a formal and a conversational tone.', 'Describe a setback and what you changed afterward.', 'End a talk with one action the audience can take today.'
     ],
     Debate: [
-      'Defend a four-day school week in 60 seconds.', 'Make the strongest case against your own position on school uniforms.', 'Separate fact, value, and policy claims in an argument about homework.', 'Explain what evidence would change your mind about phone bans in class.', 'Answer an objection without repeating your opening claim.', 'Identify one shared goal between people on opposite sides of a debate.', 'Propose a compromise on mandatory attendance.', 'Deliver a rebuttal that addresses the argument without attacking the speaker.', 'Compare two alternatives using the same criteria.', 'Give a closing summary that names the main disagreement and your best evidence.'
+      'Defend a four-day workweek in 60 seconds.', 'Make the strongest case against your own view on AI-assisted grading.', 'Separate fact, value and policy claims in a debate on remote internships.', 'Explain what evidence would change your mind on mandatory campus attendance.', 'Answer an objection without repeating your opening claim.', 'Identify one shared goal between people on opposite sides of a policy debate.', 'Propose a realistic compromise on open-source AI regulation.', 'Deliver a rebuttal that dismantles the argument without attacking the speaker.', 'Compare two hiring approaches using the exact same criteria.', 'Give a closing summary that names the main clash and your strongest proof.'
     ],
     Interviews: [
-      'Answer Tell me about yourself in under one minute.', 'Describe a conflict using situation, task, action, and result.', 'Explain a gap or setback without apologizing for it.', 'Describe a time you acted on feedback.', 'Talk through how you prioritize competing deadlines.', 'Explain a project to an interviewer outside your field.', 'Describe a mistake and the system you built to prevent a repeat.', 'Offer a concrete example of taking initiative.', 'Answer Why this role with two details about the job.', 'Ask three questions that reveal how the team works.'
+      'Answer Tell me about yourself in under one minute.', 'Describe a conflict using situation, task, action, and result.', 'Explain a gap or setback without apologizing for it.', 'Describe a time you acted on tough feedback.', 'Talk through how you prioritize competing deadlines.', 'Explain a project to an interviewer outside your field.', 'Describe a mistake and the system you built to prevent a repeat.', 'Offer a concrete example of taking initiative.', 'Answer Why this role with two specific details about the team.', 'Ask three questions that reveal how the team really works.'
     ],
     Presentations: [
-      'Explain a chart using one comparison and one takeaway.', 'Replace a jargon-heavy project title with a plain-English promise.', 'Present a recommendation before giving the background.', 'Transition between two unrelated slides without saying next slide.', 'Explain what your data cannot tell you.', 'Turn five bullet points into a before-and-after story.', 'Deliver a project update in a problem, progress, and next-step format.', 'Recover from a missing slide by summarizing the key idea aloud.', 'Answer a question when you do not know the answer.', 'Close a group presentation by recapping each contributor’s main point.'
+      'Explain a chart using one comparison and one takeaway.', 'Replace a jargon-heavy project title with a plain-English promise.', 'Present a recommendation before giving the background.', 'Transition between two unrelated slides without saying next slide.', 'Explain what your data cannot tell you.', 'Turn five bullet points into a before-and-after story.', 'Deliver a project update in a problem, progress, and next-step format.', 'Recover from a missing slide by summarizing the key idea aloud.', 'Answer a question cleanly when you do not know the answer.', 'Close a group presentation by recapping each contributor’s main point.'
     ],
     Leadership: [
       'Delegate a task by stating the outcome, owner, and deadline.', 'Give specific feedback about a missed commitment.', 'Open a meeting by specifying what decision needs to be made.', 'Interrupt a circular discussion and bring it back to the decision.', 'Explain an unpopular change and invite a specific concern.', 'Thank a teammate by naming exactly what helped.', 'Pitch a small campus initiative with a measurable first milestone.', 'Ask for help without handing off responsibility.', 'Summarize two competing team proposals fairly.', 'End a meeting by restating decisions and owners.'
@@ -49,7 +49,7 @@
   save.addEventListener('click', () => {
     const remove = saved.includes(exercise.value);
     saved = remove ? saved.filter(text => text !== exercise.value) : [...saved, exercise.value];
-    try { localStorage.setItem('iu.savedDrills', JSON.stringify(saved)); status.textContent = remove ? 'Drill removed.' : 'Drill saved.'; }
+    try { localStorage.setItem('iu.savedDrills', JSON.stringify(saved)); status.textContent = remove ? 'Drill removed.' : 'Drill saved to your queue.'; }
     catch { status.textContent = 'Browser storage unavailable; your queue lasts until you leave this page.'; }
     renderQueue(); renderDrill();
   });
@@ -60,8 +60,12 @@
     }
   });
   Object.keys(drills).forEach(name => category.add(new Option(name, name)));
+  function preview(text, i) {
+    const short = text.length > 56 ? text.slice(0, 55).trim() + '…' : text;
+    return `${i + 1}. ${short}`;
+  }
   function load() {
-    exercise.replaceChildren(...drills[category.value].map((text, i) => new Option(`Exercise ${i + 1}`, text)));
+    exercise.replaceChildren(...drills[category.value].map((text, i) => new Option(preview(text, i), text)));
     renderDrill();
   }
   category.addEventListener('change', load);

@@ -4,7 +4,7 @@
   <p id="welcomeGuideDescription" class="muted">Watch this short introduction before continuing. Prefer reading or can’t play the video? Use the transcript instead.</p>
   <%- include('explainer-video', {videoId:'welcomeGuideVideo'}) %>
   <p id="welcomeGuideStatus" role="status" class="small muted">Press play to start the 37-second introduction.</p>
-  <details id="welcomeGuideTranscript"><summary>Read the transcript instead</summary>
+  <details id="welcomeGuideTranscript" class="disclosure"><summary><span>Read the transcript instead</span></summary>
     <%- include('explainer-transcript') %>
     <button id="welcomeGuideRead" class="btn btn-ghost" type="button">I’ve read the introduction</button>
   </details>

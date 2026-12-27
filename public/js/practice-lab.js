@@ -3,6 +3,7 @@
   const pace = document.getElementById('wpm');
   const output = document.getElementById('speechTime');
   const status = document.getElementById('outlineStatus');
+  const boothLink = document.getElementById('openBoothWithOutline');
   const key = 'interactup.speech-outline';
   try {
     const saved = JSON.parse(localStorage.getItem(key));
@@ -14,6 +15,10 @@
     const wpm = Math.max(60, Math.min(240, Number(pace.value) || 130));
     const seconds = Math.ceil(words * 60 / wpm);
     output.textContent = `${words} ${words === 1 ? 'word' : 'words'} · ${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
+    if (boothLink) {
+      const hook = fields[0].value.trim() || fields[1].value.trim();
+      boothLink.href = hook ? '/speaker-booth?' + new URLSearchParams({ drill: hook.slice(0, 180) }) : '/speaker-booth';
+    }
   }
 
   fields.forEach(field => field.addEventListener('input', () => {

@@ -2,6 +2,7 @@
   const byId = id => document.getElementById(id);
   const key = 'iu.rehearsalTakes';
   const status = byId('takeStatus');
+  const reviewBox = byId('takeReview');
   const ratings = ['Clarity', 'Structure', 'Delivery'];
   let takes = [], current;
   try {
@@ -17,8 +18,9 @@
     }
     current = take;
     byId('saveTake').disabled = !take.finishedAt;
+    reviewBox?.classList.toggle('is-ready', Boolean(take.finishedAt));
     if (!take.finishedAt) {
-      byId('takeMetrics').textContent = 'Complete a timed rehearsal to see feedback.';
+      byId('takeMetrics').textContent = 'Complete a timed rehearsal to see pacing and filler feedback.';
       byId('takeFillers').textContent = '';
       return;
     }
@@ -67,7 +69,10 @@
     persist('Take and reflection saved in this browser.');
   });
   byId('clearTakes').addEventListener('click',() => {
-    if (takes.length && window.confirm('Clear all locally saved rehearsal takes?')) { takes = []; persist('Local rehearsal history cleared.'); }
+    if (!takes.length) return;
+    const run = () => { takes = []; persist('Local rehearsal history cleared.'); };
+    if (window.confirmAction) window.confirmAction('Clear all locally saved rehearsal takes?', run);
+    else if (window.confirm('Clear all locally saved rehearsal takes?')) run();
   });
   selects.forEach(side => byId('take' + side).addEventListener('change',showComparison));
   rebuild();

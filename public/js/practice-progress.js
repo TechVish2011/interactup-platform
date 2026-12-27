@@ -7,6 +7,7 @@
   function dateKey(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
   const month = byId('practiceMonth'); month.value=dateKey(today).slice(0,7);
   const target = byId('weeklyGoal');
+  const bar = byId('weeklyProgress');
   const saved = load('iu.weeklyGoal');
   let goal = Number.isInteger(saved) && saved>=1 && saved<=20 ? saved : 3;
   target.value=goal;
@@ -15,6 +16,7 @@
     const week=takes.filter(take=>new Date(take.finishedAt)>=monday && new Date(take.finishedAt)<=today);
     const seconds=week.reduce((total,take)=>total+(Number(take.elapsed)||0),0);
     byId('practiceSummary').textContent=`${week.length} of ${goal} rehearsals this week · ${seconds}s of recorded practice.${note?' '+note:''}`;
+    if(bar) bar.style.width = Math.min(100, Math.round((week.length / Math.max(1, goal)) * 100)) + '%';
     const remaining=goal-week.length;
     byId('practiceAdvice').textContent=remaining>0?`Schedule ${remaining} more ${remaining===1?'take':'takes'}. Try repeating your most recent topic and changing just one thing.`:'Target reached. Compare two takes and choose one skill to work on next week.';
   }

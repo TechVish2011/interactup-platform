@@ -46,10 +46,10 @@ app.use(require('./src/routes/community-tools'));
 app.use(require('./src/routes/account-tools'));
 app.use(require('./src/routes/admin'));
 
-app.use((req,res)=>res.status(404).render('error',{title:'Page not found',message:'The page you requested could not be found.',status:404}));
+app.use((req,res)=>res.status(404).render('error',{noOnboarding:true,title:'Page not found',message:'The page you requested could not be found.',status:404}));
 app.use((err,req,res,next)=>{
   console.error(err);
-  res.status(500).render('error',{title:'Something went wrong',message:'An unexpected error occurred. Please try again.',status:500});
+  res.status(500).render('error',{noOnboarding:true,title:'Something went wrong',message:'An unexpected error occurred. Please try again.',status:500});
 });
 const PORT = process.env.PORT || 3000;
 if(require.main===module) app.listen(PORT,()=>console.log(`InteractUp running at http://localhost:${PORT}`));

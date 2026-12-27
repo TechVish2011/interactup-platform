@@ -1,12 +1,35 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container">
-  <div class="section-head"><div><div class="eyebrow">Find your circle</div><h1>Where do you want to start?</h1><p class="muted">Answer three quick questions for a suggested next step.</p></div></div>
+<section class="page-head"><div class="container container--narrow">
+  <div class="eyebrow">Circle Finder</div>
+  <h1>Where do you want to start?</h1>
+  <p class="lead">Answer three quick questions and we’ll point you to the best first room on InteractUp.</p>
+</div></section>
+
+<section class="section"><div class="container container--narrow">
   <form class="card" method="get" action="/circle-finder">
-    <% [['audience','Which best describes you?',audience,[['student','Student'],['professional','Professional'],['college','College representative'],['founder','Founder']]],['goal','What do you want to do?',goal,[['speak','Get better at speaking'],['connect','Meet people'],['build','Work on a project']]],['format','How would you like to start?',format,[['solo','Explore at my own pace'],['group','Work with others']]]].forEach(([name,label,selected,options])=>{ %>
-      <p><label for="finder-<%= name %>"><%= label %></label><br><select required id="finder-<%= name %>" name="<%= name %>"><option value="">Choose an answer</option><% options.forEach(([value,text])=>{ %><option value="<%= value %>" <%= value===selected?'selected':'' %>><%= text %></option><% }); %></select></p>
+    <% [['audience','Which best describes you?',audience,[['student','Student'],['professional','Working professional'],['college','College representative'],['founder','Founder or builder']]],['goal','What do you want to do first?',goal,[['speak','Get sharper at speaking'],['connect','Meet peers & chapters'],['build','Work on a live project']]],['format','How would you like to start?',format,[['solo','Practise at my own pace'],['group','Work with others']]]].forEach(([name,label,selected,options])=>{ %>
+      <div class="field">
+        <label for="finder-<%= name %>"><%= label %></label>
+        <select required id="finder-<%= name %>" name="<%= name %>">
+          <option value="">Choose an answer</option>
+          <% options.forEach(([value,text])=>{ %><option value="<%= value %>" <%= value===selected?'selected':'' %>><%= text %></option><% }); %>
+        </select>
+      </div>
     <% }); %>
-    <button class="btn btn-primary" type="submit">Show my recommendation</button>
+    <button class="btn btn-primary" type="submit">Show my recommendation <%- include('partials/icon',{name:'arrow-right'}) %></button>
   </form>
-  <% if(recommendation){ %><div class="card"><div class="eyebrow">Start here</div><h2><%= recommendation[0] %></h2><p><%= recommendation[2] %></p><a class="btn btn-primary" href="<%= recommendation[1] %>">Open <%= recommendation[0] %></a><h3>Two other ways to start</h3><ul><% alternatives.forEach(([name,url])=>{ %><li><a href="<%= url %>"><%= name %></a></li><% }); %></ul></div><% } %>
+
+  <% if(recommendation){ %>
+  <div class="card card--accent partner-form">
+    <div class="eyebrow">Recommended starting point</div>
+    <h2><%= recommendation[0] %></h2>
+    <p class="muted measure"><%= recommendation[2] %></p>
+    <a class="btn btn-primary" href="<%= recommendation[1] %>">Open <%= recommendation[0] %> <%- include('partials/icon',{name:'arrow-right'}) %></a>
+    <h3 class="u-mt28">Two other ways to start</h3>
+    <ul class="clean-list">
+      <% alternatives.forEach(([name,url])=>{ %><li><a class="card-link" href="<%= url %>"><%= name %> <%- include('partials/icon',{name:'arrow-right'}) %></a></li><% }); %>
+    </ul>
+  </div>
+  <% } %>
 </div></section>
 <%- include('partials/foot') %>

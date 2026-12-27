@@ -6,11 +6,8 @@
   function render() {
     const dark = choice === 'dark' || (choice !== 'light' && system.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#17162d' : '#FBF8F1');
-    if (button) {
-      button.setAttribute('aria-pressed', String(dark));
-      button.firstElementChild.textContent = dark ? '☀' : '☾';
-    }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#090716' : '#F6F4EE');
+    if (button) button.setAttribute('aria-pressed', String(dark));
   }
   render();
   system.addEventListener('change', render);

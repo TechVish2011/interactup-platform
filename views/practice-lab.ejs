@@ -1,49 +1,73 @@
 <%- include('partials/head') %>
+<section class="page-head"><div class="container">
+  <div class="stage-head-row">
+    <div>
+      <div class="eyebrow">Practice Lab</div>
+      <h1>Prepare your next talk</h1>
+      <p class="lead">Draft a crisp three-part outline, estimate your speaking time and pick from 50 real-world drills before stepping into the Booth.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-ghost btn-sm" href="/learning-tracks">Learning Tracks</a>
+      <a class="btn btn-ghost btn-sm" href="/watch">Watch overview</a>
+    </div>
+  </div>
+</div></section>
+
 <section class="section"><div class="container">
-  <div class="eyebrow">Practice Lab</div>
-  <h1>Prepare your next talk</h1>
-  <p class="muted">Build a short outline, estimate your speaking time, then rehearse in the Booth.</p>
-  <p><a href="/learning-tracks">Explore structured learning tracks and speaking builders →</a></p>
-  <p><a href="/watch">Watch the InteractUp walkthrough →</a></p>
-  <details class="card" open>
-    <summary><strong>Try a guided first practice</strong></summary>
-    <p id="tourStep" aria-live="polite"></p>
-    <button class="btn btn-ghost" id="tourBack" type="button">Back</button>
-    <button class="btn btn-primary" id="tourNext" type="button">Start tutorial</button>
+  <details class="card u-mb22" open>
+    <summary><span>Guided first practice</span></summary>
+    <p id="tourStep" class="muted" aria-live="polite"></p>
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-sm" id="tourBack" type="button">Back</button>
+      <button class="btn btn-primary btn-sm" id="tourNext" type="button">Start tutorial</button>
+    </div>
   </details>
+
   <div class="grid2">
-    <section class="card">
-      <h2>Speech outline</h2>
-      <div class="field"><label for="opening">Opening hook</label><textarea id="opening" rows="2" placeholder="Start with a question, surprising fact, or short story"></textarea></div>
-      <div class="field"><label for="point">Main point and example</label><textarea id="point" rows="4" placeholder="Make one clear claim and give a concrete example"></textarea></div>
-      <div class="field"><label for="closing">Closing takeaway</label><textarea id="closing" rows="2" placeholder="What should the audience remember or do?"></textarea></div>
-      <button class="btn btn-ghost" type="button" id="exportOutline">Download outline</button>
-      <p class="small muted" id="outlineStatus" role="status">Drafts are saved in this browser when local storage is available.</p>
+    <section class="card card--flex">
+      <div class="card-body">
+        <h2>Speech outline</h2>
+        <div class="field"><label for="opening">Opening hook</label><textarea id="opening" rows="2" placeholder="Start with a question, surprising fact, or short story"></textarea></div>
+        <div class="field"><label for="point">Main point and example</label><textarea id="point" rows="4" placeholder="Make one clear claim and support it with a concrete example"></textarea></div>
+        <div class="field"><label for="closing">Closing takeaway</label><textarea id="closing" rows="2" placeholder="What should the audience remember or do next?"></textarea></div>
+      </div>
+      <div class="u-mt16">
+        <button class="btn btn-ghost btn-sm" type="button" id="exportOutline"><%- include('partials/icon',{name:'download'}) %> Download outline</button>
+        <p class="small muted u-mt8 u-mb0" id="outlineStatus" role="status">Drafts stay saved locally in this browser.</p>
+      </div>
     </section>
-    <section class="card">
-      <h2>Speaking-time estimator</h2>
-      <div class="field"><label for="wpm">Speaking pace (words per minute)</label><input id="wpm" type="number" min="60" max="240" step="1" value="130"></div>
-      <p><output id="speechTime" aria-live="polite">0 words · 0 seconds</output></p>
-      <p class="small muted">Based on your outline text. Add extra time for pauses or audience responses.</p>
-      <a class="btn btn-primary" href="/speaker-booth">Open Speaker Booth</a>
+
+    <section class="card card--flex">
+      <div class="card-body">
+        <h2>Speaking-time estimator</h2>
+        <div class="field"><label for="wpm">Speaking pace (words per minute)</label><input id="wpm" type="number" min="60" max="240" step="1" value="130"></div>
+        <div class="estimator-readout"><%- include('partials/icon',{name:'clock'}) %> <output id="speechTime" aria-live="polite">0 words · 0 seconds</output></div>
+        <p class="small muted">Most confident talks land around 125–145 words per minute. Leave breathing room for deliberate pauses.</p>
+      </div>
+      <div class="u-mt16">
+        <a class="btn btn-primary" id="openBoothWithOutline" href="/speaker-booth"><%- include('partials/icon',{name:'mic'}) %> Open Speaker Booth</a>
+      </div>
     </section>
   </div>
-  <section class="card">
+
+  <section class="card partner-form">
+    <div class="eyebrow">50 curated exercises</div>
     <h2>Practice on demand</h2>
-    <label for="practiceGoal">What are you preparing for?</label>
-    <select id="practiceGoal"><option value="">Choose a goal</option><option value="Public speaking">Get comfortable speaking</option><option value="Debate">Prepare for a debate</option><option value="Interviews">Get interview-ready</option><option value="Presentations">Give a presentation</option><option value="Leadership">Lead a team</option></select>
-    <label for="practiceCategory">Speaking situation</label>
-    <select id="practiceCategory"></select>
-    <label for="practiceDrill">Exercise</label>
-    <select id="practiceDrill"></select>
-    <p id="practicePrompt" aria-live="polite"></p>
-    <button type="button" class="btn btn-ghost" id="practiceShuffle">Surprise me</button>
-    <button type="button" class="btn btn-ghost" id="saveDrill">Save drill</button>
-    <a class="btn btn-primary" id="rehearseDrill" href="/speaker-booth">Rehearse this drill</a>
-    <label for="savedDrills">Saved drills</label><select id="savedDrills"></select>
-    <p id="drillStatus" class="small muted" role="status"></p>
+    <div class="grid3">
+      <div class="field"><label for="practiceGoal">What are you preparing for?</label><select id="practiceGoal"><option value="">Choose a goal</option><option value="Public speaking">Get comfortable speaking</option><option value="Debate">Prepare for a debate</option><option value="Interviews">Get interview-ready</option><option value="Presentations">Give a presentation</option><option value="Leadership">Lead a team</option></select></div>
+      <div class="field"><label for="practiceCategory">Speaking situation</label><select id="practiceCategory"></select></div>
+      <div class="field"><label for="practiceDrill">Exercise</label><select id="practiceDrill"></select></div>
+    </div>
+    <p id="practicePrompt" class="prompt-box" aria-live="polite"></p>
+    <div class="btn-row u-mb16">
+      <a class="btn btn-primary" id="rehearseDrill" href="/speaker-booth"><%- include('partials/icon',{name:'mic'}) %> Rehearse this drill</a>
+      <button type="button" class="btn btn-ghost" id="practiceShuffle"><%- include('partials/icon',{name:'sparkles'}) %> Surprise me</button>
+      <button type="button" class="btn btn-ghost" id="saveDrill">Save drill</button>
+    </div>
+    <div class="field u-mb0"><label for="savedDrills">Saved drills queue</label><select id="savedDrills"></select></div>
+    <p id="drillStatus" class="small muted u-mt8 u-mb0" role="status"></p>
   </section>
 </div></section>
-<script src="/assets/js/drills.js?v=2"></script>
-<script src="/assets/js/practice-lab.js"></script>
+<script src="/assets/js/drills.js?v=3"></script>
+<script src="/assets/js/practice-lab.js?v=2"></script>
 <%- include('partials/foot') %>

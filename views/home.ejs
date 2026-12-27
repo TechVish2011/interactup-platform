@@ -1,5 +1,5 @@
 <%- include('partials/head') %>
-<link rel="stylesheet" href="/assets/css/intro.css?v=3">
+<link rel="stylesheet" href="/assets/css/intro.css?v=6">
 <link rel="modulepreload" href="/assets/js/vendor/three.module.min.js">
 <link rel="modulepreload" href="/assets/js/vendor/three.core.min.js">
 
@@ -48,97 +48,195 @@
 </section>
 
 <div id="site" tabindex="-1">
-<section class="hero">
+<section class="stage-hero">
   <div class="container hero-grid">
     <div>
-      <div class="eyebrow">Public speaking · Community · Live projects</div>
+      <div class="eyebrow">Public speaking · Campus chapters · Live projects</div>
       <h1>Find your circle. Take the stage. <span class="foil">Build something.</span></h1>
-      <div class="gold-rule"></div>
-      <p class="muted u-lead">InteractUp is a free community where students, professionals and founders practise speaking, join circles and work on real projects together.</p>
-      <div class="u-row">
-        <a class="btn btn-primary" href="/circle-finder">Find your circle</a>
-        <a class="btn btn-ghost" href="/speaker-booth">Try the 30-second Speaker Booth</a>
+      <p class="lead">InteractUp is a free community where students, working professionals and founders sharpen speaking confidence, host campus rooms and deliver real projects together.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/circle-finder">Find your circle <%- include('partials/icon',{name:'arrow-right'}) %></a>
+        <a class="btn btn-ghost" href="/speaker-booth"><%- include('partials/icon',{name:'mic'}) %> Try the 30-second Booth</a>
       </div>
-      <p class="small muted u-mt14">No sign-up needed to try the Booth.</p>
+      <p class="hero-note"><%- include('partials/icon',{name:'check-circle'}) %><span>Free forever · No sign-up needed to test the Speaker Booth</span></p>
     </div>
-    <aside class="hero-card" aria-label="Community highlights">
-      <div class="hero-thumb" role="img" aria-label="A member presenting to a group"></div>
-      <div class="eyebrow">Top recognised members</div>
-      <% if(leaderboard.length){ leaderboard.forEach(function(m,i){ %>
-        <div class="u-listrow"><span><strong><%= i+1 %>.</strong> <%= m.name %> <span class="muted small"><%= m.college||'' %></span></span><span class="badge"><%= m.pts %> pts</span></div>
-      <% }); } else { %><p class="muted small">Recognition points appear here as members earn them.</p><% } %>
-      <a class="btn btn-dark btn-sm btn-block u-mt14" href="/streak-arena">View Streak Arena</a>
+    <aside class="hero-card" aria-label="Streak Arena top members">
+      <div class="hero-card-head">
+        <div class="eyebrow">Streak Arena</div>
+        <span class="live-pill"><span class="live-dot" aria-hidden="true"></span> Live rankings</span>
+      </div>
+      <% if(leaderboard.length){ %>
+      <div class="hero-rank-list">
+        <% leaderboard.forEach(function(m,i){ %>
+        <a class="hero-rank-row" href="/community/<%= m.id %>">
+          <span class="hero-rank-left">
+            <span class="hero-rank-num"><%= i+1 %></span>
+            <span class="avatar" aria-hidden="true"><%= (m.name||'?').charAt(0).toUpperCase() %></span>
+            <span>
+              <span class="hero-rank-name"><%= m.name %></span>
+              <span class="hero-rank-org"><%= m.college||'InteractUp Member' %></span>
+            </span>
+          </span>
+          <span class="hero-rank-pts"><%= m.pts %> pts</span>
+        </a>
+        <% }); %>
+      </div>
+      <% } else { %>
+      <p class="muted small">Recognition points appear here as members practise and check in.</p>
+      <% } %>
+      <a class="btn btn-ghost btn-sm btn-block" href="/streak-arena">Open Streak Arena <%- include('partials/icon',{name:'arrow-right'}) %></a>
     </aside>
   </div>
-  <div class="container"><div class="stats-row">
-    <div class="stat"><b data-count="<%= stats.members %>">0</b><span>Members on this platform</span></div>
-    <div class="stat"><b data-count="<%= stats.campuses %>">0</b><span>Campus chapters listed</span></div>
-    <div class="stat"><b data-count="<%= stats.initiatives %>">0</b><span>Active initiatives</span></div>
-    <div class="stat"><b data-count="<%= stats.projects %>">0</b><span>Live project tracks</span></div>
-  </div></div>
+  <div class="container">
+    <div class="stage-stats">
+      <div class="stage-stat"><b data-count="<%= stats.members %>"><%= stats.members %></b><span>Active member profiles</span></div>
+      <div class="stage-stat"><b data-count="<%= stats.campuses %>"><%= stats.campuses %></b><span>Campus chapters listed</span></div>
+      <div class="stage-stat"><b data-count="<%= stats.initiatives %>"><%= stats.initiatives %></b><span>Open initiatives</span></div>
+      <div class="stage-stat"><b data-count="<%= stats.projects %>"><%= stats.projects %></b><span>Live project tracks</span></div>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="promise"><div class="container">
-  <div class="section-head"><div><div class="eyebrow">Who it’s for</div><h2>Pick your path in</h2><p class="muted u-m0">Four starting points, one community.</p></div></div>
+  <div class="section-head">
+    <div><div class="eyebrow">Who it’s for</div><h2>Pick your path in</h2><p class="muted">Four starting points, one shared community.</p></div>
+    <a class="btn btn-ghost btn-sm" href="/circle-finder">Take the 3-question finder <%- include('partials/icon',{name:'arrow-right'}) %></a>
+  </div>
   <div class="path-grid">
-    <a class="path-card" href="/initiatives"><img class="path-photo" src="/assets/images/students.jpg" alt="" loading="lazy" width="480" height="270"><h3>Students &amp; young professionals</h3><p>Practise speaking, join circles and earn recognition.</p><span class="path-go">Explore initiatives →</span></a>
-    <a class="path-card" href="/chapters"><img class="path-photo" src="/assets/images/workshop.jpg" alt="" loading="lazy" width="480" height="270"><h3>Colleges</h3><p>Start a chapter and host events for your students.</p><span class="path-go">See chapters →</span></a>
-    <a class="path-card" href="/contact"><img class="path-photo" src="/assets/images/presenting.jpg" alt="" loading="lazy" width="480" height="270"><h3>Companies &amp; brands</h3><p>Sponsor, mentor or offer live projects.</p><span class="path-go">Partner with us →</span></a>
-    <a class="path-card" href="/projects"><img class="path-photo" src="/assets/images/collab.jpg" alt="" loading="lazy" width="480" height="270"><h3>Communities &amp; founders</h3><p>Pitch ideas, find collaborators and build.</p><span class="path-go">See live projects →</span></a>
+    <a class="path-card reveal" href="/initiatives">
+      <div class="path-media"><span class="path-num">01</span><img src="/assets/images/students.jpg" alt="" loading="lazy" width="480" height="300"></div>
+      <div class="path-body"><h3>Students &amp; young professionals</h3><p>Practise speaking every week, join peer circles and build verifiable credentials.</p><span class="path-go">Explore initiatives <%- include('partials/icon',{name:'arrow-right'}) %></span></div>
+    </a>
+    <a class="path-card reveal" href="/chapters">
+      <div class="path-media"><span class="path-num">02</span><img src="/assets/images/hero-stage.jpg" alt="" loading="lazy" width="480" height="300"></div>
+      <div class="path-body"><h3>Colleges &amp; campuses</h3><p>Launch a campus chapter, host debate nights and let students reserve seats online.</p><span class="path-go">See chapters <%- include('partials/icon',{name:'arrow-right'}) %></span></div>
+    </a>
+    <a class="path-card reveal" href="/contact">
+      <div class="path-media"><span class="path-num">03</span><img src="/assets/images/presenting.jpg" alt="" loading="lazy" width="480" height="300"></div>
+      <div class="path-body"><h3>Companies &amp; brands</h3><p>Sponsor speaking leagues, mentor rising cohorts or assign pan-India live projects.</p><span class="path-go">Partner with us <%- include('partials/icon',{name:'arrow-right'}) %></span></div>
+    </a>
+    <a class="path-card reveal" href="/projects">
+      <div class="path-media"><span class="path-num">04</span><img src="/assets/images/workshop.jpg" alt="" loading="lazy" width="480" height="300"></div>
+      <div class="path-body"><h3>Communities &amp; founders</h3><p>Pitch ideas, find sharp collaborators and execute structured field projects.</p><span class="path-go">See live projects <%- include('partials/icon',{name:'arrow-right'}) %></span></div>
+    </a>
   </div>
 </div></section>
 
 <section class="section alt" aria-labelledby="homeExplainerTitle"><div class="container">
-  <div class="card home-explainer">
-    <div><div class="eyebrow">See it in action</div><h2 id="homeExplainerTitle">What is InteractUp?</h2>
-      <p class="muted">Watch how to pick a prompt, rehearse in the Speaker Booth and get feedback in 37 seconds.</p>
-      <a class="btn btn-ghost" href="/watch">Read the transcript or download the video</a>
+  <div class="card home-explainer reveal">
+    <div>
+      <div class="eyebrow">37-second overview</div>
+      <h2 id="homeExplainerTitle">See how InteractUp works in under a minute</h2>
+      <p class="muted measure">Watch how members pick an impromptu prompt, rehearse in the Speaker Booth, catch repeated fillers and turn daily practice into real stage presence.</p>
+      <div class="btn-row u-mt16">
+        <a class="btn btn-primary" href="/practice-lab">Open Practice Lab <%- include('partials/icon',{name:'arrow-right'}) %></a>
+        <a class="btn btn-ghost" href="/watch">Transcript &amp; download</a>
+      </div>
     </div>
     <%- include('partials/explainer-video', {videoId:'homeExplainerVideo'}) %>
   </div>
 </div></section>
 
 <section class="section"><div class="container">
-  <div class="section-head"><div><div class="eyebrow">How it works</div><h2>From nervous to confident in three steps</h2></div></div>
+  <div class="section-head"><div><div class="eyebrow">How it works</div><h2>From nervous to composed in three steps</h2></div></div>
   <ol class="steps">
-    <li><span class="step-n">1</span><h3>Join free</h3><p class="muted">Create an account in under a minute and get 10 welcome points.</p></li>
-    <li><span class="step-n">2</span><h3>Practise often</h3><p class="muted">Use the Speaker Booth, drills and daily Streak Arena check-in.</p></li>
-    <li><span class="step-n">3</span><h3>Get recognised</h3><p class="muted">Earn points, climb the leaderboard and collect verifiable certificates.</p></li>
+    <li class="reveal"><span class="step-n">01</span><h3>Join free</h3><p class="muted u-mb0">Create your member account in under a minute and start with 10 welcome recognition points.</p></li>
+    <li class="reveal"><span class="step-n">02</span><h3>Practise in short reps</h3><p class="muted u-mb0">Use the timed Speaker Booth, 50 targeted drills, structured learning tracks and daily streak check-ins.</p></li>
+    <li class="reveal"><span class="step-n">03</span><h3>Show verifiable proof</h3><p class="muted u-mb0">Climb the Streak Arena, publish completed live projects to your portfolio and share QR-verified certificates.</p></li>
   </ol>
 </div></section>
 
 <section class="section alt"><div class="container">
-  <div class="section-head"><div><div class="eyebrow">Featured initiatives</div><h2>Jump in — don’t just watch</h2></div><a class="btn btn-primary btn-sm" href="/initiatives">All initiatives →</a></div>
+  <div class="section-head">
+    <div><div class="eyebrow">Featured initiatives</div><h2>Jump in — don’t just watch</h2><p class="muted">Small-group rooms across speaking, careers, startups and community.</p></div>
+    <a class="btn btn-primary btn-sm" href="/initiatives">All initiatives <%- include('partials/icon',{name:'arrow-right'}) %></a>
+  </div>
   <div class="grid3">
     <% initiatives.forEach(function(i){ %>
-    <article class="card"><span class="cat"><%= i.category %></span><h3><%= i.title %></h3><p class="muted"><%= i.summary %></p><a href="/initiatives/<%= i.slug %>">Explore initiative →</a></article>
+    <article class="card card--flex card--lift reveal">
+      <div class="card-body">
+        <span class="cat"><%= i.category %></span>
+        <h3><%= i.title %></h3>
+        <p class="muted u-mb0"><%= i.summary %></p>
+      </div>
+      <div class="card-foot">
+        <span class="badge"><%= i.status %></span>
+        <a class="card-link" href="/initiatives/<%= i.slug %>">Explore <%- include('partials/icon',{name:'arrow-right'}) %></a>
+      </div>
+    </article>
     <% }); %>
-    <% if(!initiatives.length){ %><div class="empty">Initiatives will appear here once published by an administrator.</div><% } %>
+    <% if(!initiatives.length){ %><div class="empty">Initiatives will appear here once published.</div><% } %>
   </div>
 </div></section>
 
 <section class="section"><div class="container">
-  <div class="section-head"><div><div class="eyebrow">Live projects</div><h2>Real-world work beyond textbooks</h2></div><a class="btn btn-ghost btn-sm" href="/projects">All projects →</a></div>
+  <div class="section-head">
+    <div><div class="eyebrow">Live projects</div><h2>Real-world work beyond textbooks</h2><p class="muted">Vetted campus cohorts executing structured assignments across Indian cities.</p></div>
+    <a class="btn btn-ghost btn-sm" href="/projects">All projects <%- include('partials/icon',{name:'arrow-right'}) %></a>
+  </div>
   <div class="grid2">
     <% projects.forEach(function(p){ %>
-    <article class="card"><span class="cat"><%= p.category %> · <%= p.city||'Pan-India' %></span><h3><%= p.title %></h3><p class="muted"><%= p.summary %></p><span class="badge silver"><%= p.status %></span> <a href="/projects/<%= p.slug %>">Details →</a></article>
+    <article class="card card--flex card--lift reveal">
+      <div class="card-body">
+        <span class="cat"><%= p.category %> · <%= p.city||'Pan-India' %></span>
+        <h3><%= p.title %></h3>
+        <p class="muted u-mb0"><%= p.summary %></p>
+      </div>
+      <div class="card-foot">
+        <div class="badge-row u-mb0">
+          <span class="badge ok"><%= p.status %></span>
+          <% if(p.format && p.format!=='To be confirmed'){ %><span class="badge silver"><%= p.format %></span><% } %>
+        </div>
+        <a class="card-link" href="/projects/<%= p.slug %>">Project details <%- include('partials/icon',{name:'arrow-right'}) %></a>
+      </div>
+    </article>
     <% }); %>
   </div>
-  <% if(announcements.length){ %><div class="card u-mt22"><span class="cat">Latest announcements</span>
-    <% announcements.forEach(function(a){ %><p class="u-divider"><span class="badge"><%= a.tag %></span> <strong><%= a.title %></strong><br><span class="muted small"><%= a.body %></span></p><% }); %>
-  </div><% } %>
+  <% if(announcements.length){ %>
+  <div class="u-mt36">
+    <div class="eyebrow">Latest announcements</div>
+    <div class="announce-list">
+      <% announcements.forEach(function(a){ %>
+      <article class="announce-item reveal">
+        <span class="badge amber"><%= a.tag %></span>
+        <h3><%= a.title %></h3>
+        <p><%= a.body %></p>
+      </article>
+      <% }); %>
+    </div>
+  </div>
+  <% } %>
 </div></section>
 
 <section class="section alt"><div class="container">
-  <div class="section-head"><div><div class="eyebrow">Experiences</div><h2>Stories from the floor</h2></div><a class="btn btn-ghost btn-sm" href="/experiences">All experiences →</a></div>
-  <div class="grid3">
-    <% experiences.forEach(function(e){ %><article class="card"><span class="cat"><%= e.type %></span><h3><%= e.title %></h3><p class="muted"><%= e.summary %></p><a href="/experiences/<%= e.slug %>">Read experience →</a></article><% }); %>
+  <div class="section-head">
+    <div><div class="eyebrow">Experiences</div><h2>Stories from the floor</h2><p class="muted">Dispatches from fluency batches, city mixers and university immersions.</p></div>
+    <a class="btn btn-ghost btn-sm" href="/experiences">All experiences <%- include('partials/icon',{name:'arrow-right'}) %></a>
   </div>
-  <div class="cta-band u-mt32">
-    <div><h3 class="u-mb4">Ready for your first 30 seconds?</h3><p class="muted u-m0">Pick a prompt and speak. No account needed.</p></div>
-    <a class="btn btn-primary" href="/speaker-booth">Try the Speaker Booth</a>
+  <div class="grid3">
+    <% experiences.forEach(function(e){ %>
+    <article class="card card--flex card--lift reveal">
+      <div class="card-body">
+        <span class="cat"><%= e.type %></span>
+        <h3><%= e.title %></h3>
+        <p class="muted u-mb0"><%= e.summary %></p>
+      </div>
+      <div class="card-foot">
+        <span class="small muted"><%= e.author||'InteractUp' %></span>
+        <a class="card-link" href="/experiences/<%= e.slug %>">Read story <%- include('partials/icon',{name:'arrow-right'}) %></a>
+      </div>
+    </article>
+    <% }); %>
+  </div>
+  <div class="stage-cta reveal">
+    <div>
+      <div class="eyebrow">No sign-up required</div>
+      <h2>Ready for your first 30 seconds?</h2>
+      <p>Step into the Speaker Booth, draw an impromptu prompt and get instant pacing &amp; filler feedback.</p>
+    </div>
+    <a class="btn btn-primary" href="/speaker-booth"><%- include('partials/icon',{name:'mic'}) %> Try the Speaker Booth</a>
   </div>
 </div></section>
 </div>
-<script type="module" src="/assets/js/intro-3d.js?v=2"></script>
+<script type="module" src="/assets/js/intro-3d.js?v=6"></script>
 <%- include('partials/foot') %>

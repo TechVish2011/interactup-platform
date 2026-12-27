@@ -1,5 +1,29 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container"><div class="eyebrow">Community live archive</div><h1>Experiences</h1>
-<p class="muted">Masterclasses, mock presses, debate battles, immersions and offline networking chapters.</p>
-<% if(experiences.length){ %><div class="grid3" style="margin-top:24px"><% experiences.forEach(function(e){ %><article class="card"><span class="cat"><%= e.type %></span><h3><%= e.title %></h3><p class="muted"><%= e.summary %></p><a href="/experiences/<%= e.slug %>">Read →</a></article><% }); %></div><% } else { %><div class="empty">Experiences will appear once published.</div><% } %>
-</div></section><%- include('partials/foot') %>
+<section class="stage-head"><div class="container">
+  <div class="eyebrow">Stories from the floor</div>
+  <h1>Experiences</h1>
+  <p class="lead">Dispatches from small-group fluency batches, offline city mixers and partner campus immersions.</p>
+</div></section>
+
+<section class="section"><div class="container">
+  <% if(experiences.length){ %>
+  <div class="grid3">
+    <% experiences.forEach(function(e){ %>
+    <article class="card card--flex card--lift">
+      <div class="card-body">
+        <span class="cat"><%= e.type %></span>
+        <h3><%= e.title %></h3>
+        <p class="muted u-mb0"><%= e.summary %></p>
+      </div>
+      <div class="card-foot">
+        <span class="small muted"><%= e.author||'InteractUp' %></span>
+        <a class="card-link" href="/experiences/<%= e.slug %>">Read story <%- include('partials/icon',{name:'arrow-right'}) %></a>
+      </div>
+    </article>
+    <% }); %>
+  </div>
+  <% } else { %>
+  <div class="empty">Experiences will appear once published.</div>
+  <% } %>
+</div></section>
+<%- include('partials/foot') %>

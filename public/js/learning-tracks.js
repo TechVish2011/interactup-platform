@@ -55,28 +55,35 @@
   }
   for (const [id,title,steps] of plans) {
     const key='iu.track.'+id, prior=load(key), checks=[];
-    const card=make('section',null,'card'), count=make('p'), status=make('p',null,'small muted');
+    const card=make('section',null,'card card--flex'), count=make('p',null,'small muted u-mb0'),
+          barWrap=make('div',null,'track-progress'), barFill=make('span'), status=make('p',null,'small muted u-mt12 u-mb0');
     count.setAttribute('aria-live','polite');
-    card.append(make('h2',title),count);
-    function progress() { count.textContent=`${checks.filter(box=>box.checked).length} of ${steps.length} completed`; }
+    barWrap.append(barFill);
+    card.append(make('h2',title),count,barWrap);
+    function progress() {
+      const done = checks.filter(box=>box.checked).length;
+      count.textContent=`${done} of ${steps.length} completed`;
+      barFill.style.width = Math.round((done / steps.length) * 100) + '%';
+    }
     steps.forEach((step,i)=>{
-      const row=make('div',null,'action-row'), label=make('label'), box=make('input');
+      const row=make('div',null,'track-row'), label=make('label'), box=make('input');
       box.type='checkbox'; box.className='track-check'; box.checked=Array.isArray(prior)&&prior[i]===true;
-      label.append(box,document.createTextNode(` ${id==='beginner'?'Day '+(i+1)+': ':''}${step}`));
+      label.append(box,document.createTextNode(`${id==='beginner'?'Day '+(i+1)+': ':''}${step}`));
       row.append(label,rehearse(step)); card.append(row); checks.push(box);
       box.addEventListener('change',()=>{ progress(); save(key,checks.map(item=>item.checked),status); });
     });
     progress(); card.append(status); document.getElementById('trackList').append(card);
   }
   for (const [id,title,fields,prompt] of builders) {
-    const key='iu.builder.'+id, draft=load(key), card=make('section',null,'card');
-    const status=make('p',null,'small muted'), copy=make('button','Copy draft','btn btn-ghost');
-    status.setAttribute('role','status'); copy.type='button'; card.append(make('h2',title));
+    const key='iu.builder.'+id, draft=load(key), card=make('section',null,'card card--flex');
+    const body=make('div',null,'card-body'), actions=make('div',null,'btn-row u-mt16'),
+          status=make('p',null,'small muted u-mt8 u-mb0'), copy=make('button','Copy draft','btn btn-ghost btn-sm');
+    status.setAttribute('role','status'); copy.type='button'; body.append(make('h2',title));
     const entries=fields.map(([name,hint],i)=>{
       const group=make('div',null,'field'), label=make('label',name), input=make('textarea');
       input.id=id+'-'+i; label.htmlFor=input.id; input.placeholder=hint; input.rows=2; input.maxLength=1500;
       if(typeof draft?.[i]==='string') input.value=draft[i];
-      group.append(label,input); card.append(group); return input;
+      group.append(label,input); body.append(group); return input;
     });
     entries.forEach(input=>input.addEventListener('input',()=>save(key,entries.map(item=>item.value),status)));
     copy.addEventListener('click',async()=>{
@@ -84,6 +91,8 @@
       try { await navigator.clipboard.writeText(fields.map(([name],i)=>`${name}: ${entries[i].value.trim()}`).join('\n\n')); status.textContent='Draft copied.'; }
       catch { status.textContent='Clipboard unavailable. You can select and copy the draft from the fields.'; }
     });
-    card.append(copy,document.createTextNode(' '),rehearse(prompt),status); document.getElementById('builderList').append(card);
+    actions.append(copy, rehearse(prompt));
+    card.append(body, actions, status);
+    document.getElementById('builderList').append(card);
   }
 })();

@@ -1,11 +1,56 @@
 <%- include('partials/head') %>
+<section class="stage-head"><div class="container">
+  <div class="stage-head-row">
+    <div>
+      <div class="eyebrow">Pan-India execution</div>
+      <h1>Live Projects</h1>
+      <p class="lead">Vetted, multidisciplinary campus cohorts execute structured field audits, research sprints and brand activations across Indian cities.</p>
+    </div>
+    <% if(user){ %><a class="btn btn-ghost btn-sm" href="/account-tools">My shortlist &amp; applications <%- include('partials/icon',{name:'arrow-right'}) %></a><% } %>
+  </div>
+</div></section>
+
 <section class="section"><div class="container">
-<div class="eyebrow">Pan-India reach · 45+ cities</div><h1>Live Projects &amp; Real-World Execution</h1>
-<p class="muted" style="max-width:660px">Vetted, multidisciplinary cohorts execute structured on-ground assignments across Indian cities — bridging academics and the real corporate world.</p>
-<form method="get" action="/projects" class="card partner-form" role="search"><div class="grid2">
-<div class="field"><label for="projectSearch">Search projects</label><input id="projectSearch" name="q" value="<%= q %>" placeholder="e.g. audit, research, campus"></div>
-<% [['skill','Skill'],['commitment','Weekly commitment'],['format','Format']].forEach(([key,label])=>{ %><div class="field"><label for="project-<%= key %>"><%= label %></label><select name="<%= key %>" id="project-<%= key %>"><option value="">Any</option><% facets[key].forEach(value=>{ %><option <%= filters[key]===value?'selected':'' %>><%= value %></option><% }); %></select></div><% }); %>
-</div><button class="btn btn-dark" type="submit">Apply filters</button> <a href="/projects">Reset</a></form>
-<p><% if(user){ %><a href="/account-tools">My shortlist and applications →</a><% } %></p>
-<% if(projects.length){ %><div class="grid3"><% projects.forEach(function(p){ %><article class="card"><span class="cat"><%= p.category %> · <%= p.city||'Pan-India' %></span><h3><%= p.title %></h3><p class="muted"><%= p.summary %></p><span class="badge silver"><%= p.status %></span> <a href="/projects/<%= p.slug %>">View project →</a></article><% }); %></div><% } else { %><div class="empty"><h3>No projects match</h3><p>Try another search term.</p><a class="btn btn-ghost btn-sm" href="/projects">Clear search</a></div><% } %>
-</div></section><%- include('partials/foot') %>
+  <form method="get" action="/projects" class="filter-panel" role="search">
+    <div class="grid4">
+      <div class="field"><label for="projectSearch">Search projects</label><input id="projectSearch" name="q" value="<%= q %>" placeholder="audit, research, campus…"></div>
+      <% [['skill','Skill'],['commitment','Weekly commitment'],['format','Format']].forEach(([key,label])=>{ %>
+      <div class="field"><label for="project-<%= key %>"><%= label %></label><select name="<%= key %>" id="project-<%= key %>"><option value="">Any</option><% facets[key].forEach(value=>{ %><option <%= filters[key]===value?'selected':'' %>><%= value %></option><% }); %></select></div>
+      <% }); %>
+    </div>
+    <div class="btn-row u-mt16">
+      <button class="btn btn-primary btn-sm" type="submit"><%- include('partials/icon',{name:'search'}) %> Apply filters</button>
+      <a class="btn btn-ghost btn-sm" href="/projects">Reset</a>
+    </div>
+  </form>
+
+  <% if(projects.length){ %>
+  <div class="grid3">
+    <% projects.forEach(function(p){ %>
+    <article class="card card--flex card--lift">
+      <div class="card-body">
+        <span class="cat"><%= p.category %> · <%= p.city||'Pan-India' %></span>
+        <h3><%= p.title %></h3>
+        <p class="muted"><%= p.summary %></p>
+        <div class="badge-row u-mb0">
+          <% if(p.skill){ %><span class="badge silver"><%= p.skill %></span><% } %>
+          <% if(p.commitment){ %><span class="badge silver"><%= p.commitment %></span><% } %>
+          <% if(p.format){ %><span class="badge silver"><%= p.format %></span><% } %>
+        </div>
+      </div>
+      <div class="card-foot">
+        <span class="badge ok"><%= p.status %></span>
+        <a class="card-link" href="/projects/<%= p.slug %>">View project <%- include('partials/icon',{name:'arrow-right'}) %></a>
+      </div>
+    </article>
+    <% }); %>
+  </div>
+  <% } else { %>
+  <div class="empty">
+    <h3>No projects match</h3>
+    <p>Try widening your filters or clearing the search.</p>
+    <a class="btn btn-ghost btn-sm" href="/projects">Clear filters</a>
+  </div>
+  <% } %>
+</div></section>
+<%- include('partials/foot') %>

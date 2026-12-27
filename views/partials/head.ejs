@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= typeof title!=='undefined'?title+' · InteractUp':'InteractUp' %></title>
-<meta name="theme-color" content="#FBF8F1">
-<meta name="description" content="InteractUp — a free global public speaking, debate and leadership community for students and professionals.">
+<meta name="theme-color" content="#F6F4EE">
+<meta name="description" content="InteractUp — a free global public speaking, debate and leadership community for students, campuses and builders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght=9..144,600;9..144,700&family=Inter:wght=400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
-<script src="/assets/js/theme.js"></script>
-<link rel="stylesheet" href="/assets/css/app.css?v=22">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght=9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg?v=2">
+<script src="/assets/js/theme.js?v=2"></script>
+<link rel="stylesheet" href="/assets/css/app.css?v=29">
 </head>
 <body>
 <% if(locals.flash){ %><div class="flash" role="status"><%= flash %></div><% } %>
@@ -23,32 +23,32 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="/">
-      <img class="logo-img" src="/assets/images/logo.svg" alt="" width="46" height="46">
-      <span><span class="logo-word">INTERACT<span>UP</span></span><span class="logo-tag" aria-hidden="true">Accelerating Potential</span></span>
+      <img class="logo-img" src="/assets/images/logo.svg?v=2" alt="" width="40" height="40">
+      <span><span class="logo-word">INTERACT<span>UP</span></span><span class="logo-tag" aria-hidden="true">Open Stage · Live Projects</span></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav"><%- include('icon',{name:'menu'}) %><span>Menu</span></button>
     <nav class="main-nav" id="mainNav" aria-label="Primary">
       <a href="/" class="nav-link<%= on(['/']) %>">Home</a>
       <div class="nav-group">
-        <button type="button" class="nav-link nav-drop<%= on(['/about','/initiatives','/projects','/experiences','/chapters','/watch']) %>" aria-expanded="false" aria-controls="exploreLinks">Explore <i aria-hidden="true">▾</i></button>
+        <button type="button" class="nav-link nav-drop<%= on(['/about','/initiatives','/projects','/experiences','/chapters','/watch']) %>" aria-expanded="false" aria-controls="exploreLinks">Explore <%- include('icon',{name:'chevron-down'}) %></button>
         <div class="nav-menu" id="exploreLinks">
-          <a href="/initiatives"><b>Initiatives</b><small>Circles, batches & programs</small></a>
-          <a href="/projects"><b>Live Projects</b><small>Real pan-India execution</small></a>
+          <a href="/initiatives"><b>Initiatives</b><small>Circles, batches &amp; peer cohorts</small></a>
+          <a href="/projects"><b>Live Projects</b><small>Structured pan-India execution</small></a>
           <a href="/chapters"><b>Campus Chapters</b><small>Find chapters and reserve event seats</small></a>
           <a href="/experiences"><b>Experiences</b><small>Stories from the floor</small></a>
-          <a href="/about"><b>About us</b><small>Mission, team & story</small></a>
-          <a href="/watch"><b>Watch the explainer</b><small>A quick narrated walkthrough</small></a>
+          <a href="/about"><b>About us</b><small>Mission, committee &amp; story</small></a>
+          <a href="/watch"><b>Watch the explainer</b><small>37-second narrated walkthrough</small></a>
         </div>
       </div>
       <div class="nav-group">
-        <button type="button" class="nav-link nav-drop<%= on(['/speaker-booth','/streak-arena','/practice-lab','/learning-tracks','/practice-progress','/practice-partners']) %>" aria-expanded="false" aria-controls="practiceLinks">Practice <i aria-hidden="true">▾</i></button>
+        <button type="button" class="nav-link nav-drop<%= on(['/speaker-booth','/streak-arena','/practice-lab','/learning-tracks','/practice-progress','/practice-partners']) %>" aria-expanded="false" aria-controls="practiceLinks">Practice <%- include('icon',{name:'chevron-down'}) %></button>
         <div class="nav-menu" id="practiceLinks">
-          <a href="/speaker-booth"><b>Speaker Booth</b><small>30-second impromptu challenge</small></a>
-          <a href="/practice-lab"><b>Practice Lab</b><small>Guided tutorial and speaking drills</small></a>
-          <a href="/learning-tracks"><b>Learning Tracks</b><small>Practice plans, interviews and debate</small></a>
-          <a href="/practice-progress"><b>Practice Progress</b><small>Weekly target and calendar</small></a>
-          <a href="/practice-partners"><b>Practice Partners</b><small>Opt in and request private feedback</small></a>
-          <a href="/streak-arena"><b>Streak Arena</b><small>Daily check-ins & leaderboard</small></a>
+          <a href="/speaker-booth"><b>Speaker Booth</b><small>Timed impromptu speaking studio</small></a>
+          <a href="/practice-lab"><b>Practice Lab</b><small>Speech outline, estimator &amp; 50 drills</small></a>
+          <a href="/learning-tracks"><b>Learning Tracks</b><small>Structured plans, STAR &amp; debate builders</small></a>
+          <a href="/practice-progress"><b>Practice Progress</b><small>Weekly target and practice calendar</small></a>
+          <a href="/practice-partners"><b>Practice Partners</b><small>Opt-in private peer feedback</small></a>
+          <a href="/streak-arena"><b>Streak Arena</b><small>Daily check-ins &amp; live rankings</small></a>
         </div>
       </div>
       <a href="/community" class="nav-link<%= on(['/community']) %>">Community</a>
@@ -61,15 +61,15 @@
     </nav>
     <div class="nav-cta">
       <% if(locals.user){ %>
-        <a class="btn btn-ghost btn-sm" href="<%= user.role==='admin'?'/admin':'/dashboard' %>"><span class="avatar" aria-hidden="true"><%= (user.name||'?').charAt(0).toUpperCase() %></span><%= user.role==='admin'?'Admin':'Dashboard' %></a>
+        <a class="btn btn-ghost btn-sm" href="<%= user.role==='admin'?'/admin':'/dashboard' %>"><span class="avatar avatar-sm" aria-hidden="true"><%= (user.name||'?').charAt(0).toUpperCase() %></span><%= user.role==='admin'?'Admin':'Dashboard' %></a>
         <form method="post" action="/logout" class="u-inline"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-dark btn-sm" type="submit">Sign out</button></form>
       <% } else { %>
         <a class="btn btn-ghost btn-sm" href="/login">Sign in</a>
         <a class="btn btn-primary btn-sm" href="/register">Join free</a>
       <% } %>
     </div>
-    <button type="button" class="btn btn-ghost btn-sm theme-toggle" id="themeToggle" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
-      <span aria-hidden="true">☾</span>
+    <button type="button" class="btn btn-ghost btn-sm theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+      <%- include('icon',{name:'moon',cls:'ico-moon'}) %><%- include('icon',{name:'sun',cls:'ico-sun'}) %>
     </button>
   </div>
 </header><main id="main" tabindex="-1">

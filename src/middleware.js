@@ -13,7 +13,7 @@ function securityHeaders(req,res,next){
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('X-Frame-Options','SAMEORIGIN');
   res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
-  res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:");
+  res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; media-src 'self' blob:");
   if(process.env.NODE_ENV==='production' && req.secure) res.setHeader('Strict-Transport-Security','max-age=31536000');
   next();
 }
@@ -29,6 +29,7 @@ async function attachUser(req,res,next){
   res.locals.user = req.user;
   res.locals.path = req.path || '/';
   res.locals.csrfToken = req.csrfToken;
+  res.locals.fmtDate = fmtDate;
   res.locals.flash = req.cookies.iu_flash ? decodeURIComponent(req.cookies.iu_flash) : '';
   if(res.locals.flash) res.setHeader('Set-Cookie', (res.getHeader('Set-Cookie')||[]).concat('iu_flash=; Path=/; Max-Age=0'));
   next();
@@ -67,4 +68,12 @@ function rateLimit(max=10, windowMs=60000){
 }
 function clean(str, max=2000){ return String(str||'').trim().slice(0,max); }
 function slugify(s){ return String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || ('item-'+Date.now()); }
-module.exports = { parseCookies, securityHeaders, attachUser, flash, csrfProtect, requireAuth, requireAdmin, rateLimit, clean, slugify };
+function fmtDate(val){
+  if(!val) return '';
+  const raw = String(val).trim();
+  const iso = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(raw) ? raw.replace(' ','T')+'Z' : raw;
+  const d = new Date(iso);
+  if(Number.isNaN(d.getTime())) return raw;
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+module.exports = { parseCookies, securityHeaders, attachUser, flash, csrfProtect, requireAuth, requireAdmin, rateLimit, clean, slugify, fmtDate };

@@ -52,7 +52,7 @@ router.post('/opportunity-management/application/:id',async(req,res)=>{
   reply(res,result.changes?'Application status updated.':'Accept an application before marking it completed.','/opportunity-management');
 });
 async function eligiblePortfolio(uid){
-  return all(`SELECT 'project' kind,a.id,p.title,CASE WHEN v.item_id IS NULL THEN 0 ELSE 1 END visible
+  return all(`SELECT 'project' kind,a.id,p.title,p.category,p.city,p.summary,CASE WHEN v.item_id IS NULL THEN 0 ELSE 1 END visible
     FROM project_applications a JOIN projects p ON p.id=a.project_id
     LEFT JOIN portfolio_items v ON v.user_id=a.user_id AND v.kind='project' AND v.item_id=a.id
     WHERE a.user_id=? AND a.status='Completed' AND p.published=1 ORDER BY a.id DESC`,uid);

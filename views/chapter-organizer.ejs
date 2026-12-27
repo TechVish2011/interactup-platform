@@ -1,20 +1,85 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container"><p><a href="/chapters">← Campus Chapters</a></p><h1>Chapter Organizer</h1>
-<section class="card"><h2>Publish an event</h2>
-<% if(chapters.length){ %><form method="post" action="/chapters/organizer/event"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
-<div class="field"><label for="eventChapter">Chapter</label><select name="chapter" id="eventChapter"><% chapters.forEach(c=>{ %><option value="<%= c.id %>"><%= c.campus %></option><% }); %></select></div>
-<div class="field"><label for="eventTitle">Event title</label><input name="title" id="eventTitle" maxlength="120" required></div>
-<div class="field"><label for="eventStart">Start (India Standard Time)</label><input type="datetime-local" name="start" id="eventStart" required></div>
-<div class="field"><label for="eventLocation">Location or meeting instructions</label><input name="location" id="eventLocation" maxlength="160" required></div>
-<div class="grid2"><div class="field"><label for="eventLength">Duration in minutes</label><input type="number" name="duration" id="eventLength" min="5" max="480" value="60" required></div>
-<div class="field"><label for="eventCapacity">Capacity</label><input type="number" name="capacity" id="eventCapacity" min="1" max="500" value="20" required></div></div>
-<button class="btn btn-primary" type="submit">Publish event</button></form><% }else{ %><p>Approve a chapter application before publishing events.</p><% } %>
-</section>
-<section class="card partner-form"><h2>Event reservations</h2><ul><% events.forEach(e=>{ %><li><%= e.campus %>: <%= e.title %> · <%= e.taken %>/<%= e.capacity %> reserved</li><% }); %></ul></section>
-<% if(admin){ %><section class="card partner-form"><h2>Chapter applications</h2><% applications.forEach(a=>{ %><article class="action-row"><div><h3><%= a.campus %> · <%= a.city %></h3><p><%= a.name %> · <%= a.status %></p><p><%= a.proposal %></p></div>
-<% if(a.status!=='Approved'){ %><form method="post" action="/chapters/organizer/application/<%= a.id %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><label for="app-<%= a.id %>">Status</label><select id="app-<%= a.id %>" name="status"><% statuses.forEach(s=>{ %><option <%= s===a.status?'selected':'' %>><%= s %></option><% }); %></select><button class="btn btn-ghost" type="submit">Update</button></form><% } %>
-</article><% }); %></section>
-<section class="card partner-form"><h2>Moderation queue</h2><% if(!reports.length){ %><p>No reports yet.</p><% } %>
-<% reports.forEach(r=>{ %><article class="action-row"><div><h3>Review report #<%= r.id %></h3><p><%= r.name %> · <%= r.status %></p><p><%= r.reason %></p><% if(r.strength||r.improvement){ %><p>Reported feedback: <%= r.strength %> / <%= r.improvement %></p><% } %></div>
-<% if(r.status==='Open'){ %><form method="post" action="/chapters/organizer/report/<%= r.id %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost" name="action" value="dismiss">Dismiss</button> <button class="btn btn-dark" name="action" value="revoke">Revoke review access</button></form><% } %></article><% }); %></section><% } %>
-</div></section><%- include('partials/foot') %>
+<section class="page-head"><div class="container">
+  <a class="back-link" href="/chapters"><%- include('partials/icon',{name:'arrow-left'}) %> Campus Chapters</a>
+  <div class="eyebrow">Chapter operations</div>
+  <h1>Chapter Organizer</h1>
+  <p class="lead">Publish upcoming campus sessions, track seat reservations and review new chapter proposals.</p>
+</div></section>
+
+<section class="section"><div class="container">
+  <section class="card">
+    <h2>Publish an event</h2>
+    <% if(chapters.length){ %>
+    <form method="post" action="/chapters/organizer/event">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="grid2">
+        <div class="field"><label for="eventChapter">Chapter</label><select name="chapter" id="eventChapter"><% chapters.forEach(c=>{ %><option value="<%= c.id %>"><%= c.campus %></option><% }); %></select></div>
+        <div class="field"><label for="eventTitle">Event title</label><input name="title" id="eventTitle" maxlength="120" required></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="eventStart">Start (India Standard Time)</label><input type="datetime-local" name="start" id="eventStart" required></div>
+        <div class="field"><label for="eventLocation">Location or room instructions</label><input name="location" id="eventLocation" maxlength="160" required></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="eventLength">Duration in minutes</label><input type="number" name="duration" id="eventLength" min="5" max="480" value="60" required></div>
+        <div class="field"><label for="eventCapacity">Capacity</label><input type="number" name="capacity" id="eventCapacity" min="1" max="500" value="20" required></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Publish event</button>
+    </form>
+    <% }else{ %><p class="muted u-mb0">Approve a chapter application before publishing events.</p><% } %>
+  </section>
+
+  <section class="card partner-form">
+    <h2>Event reservations</h2>
+    <% if(!events.length){ %><p class="muted u-mb0">No chapter events published yet.</p><% } else { %>
+    <ul class="clean-list"><% events.forEach(e=>{ %><li><span><strong><%= e.campus %>:</strong> <%= e.title %></span><span class="badge"><%= e.taken %>/<%= e.capacity %> reserved</span></li><% }); %></ul>
+    <% } %>
+  </section>
+
+  <% if(admin){ %>
+  <section class="card partner-form">
+    <h2>Chapter applications</h2>
+    <% if(!applications.length){ %><p class="muted u-mb0">No applications submitted yet.</p><% } %>
+    <% applications.forEach(a=>{ %>
+    <article class="action-row">
+      <div>
+        <h3><%= a.campus %> · <%= a.city %></h3>
+        <p class="small muted"><%= a.name %> · <span class="badge"><%= a.status %></span></p>
+        <p class="small"><%= a.proposal %></p>
+      </div>
+      <% if(a.status!=='Approved'){ %>
+      <form class="inline-form" method="post" action="/chapters/organizer/application/<%= a.id %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label class="sr-only" for="app-<%= a.id %>">Status</label>
+        <select id="app-<%= a.id %>" name="status"><% statuses.forEach(s=>{ %><option <%= s===a.status?'selected':'' %>><%= s %></option><% }); %></select>
+        <button class="btn btn-ghost btn-sm" type="submit">Update</button>
+      </form>
+      <% } %>
+    </article>
+    <% }); %>
+  </section>
+
+  <section class="card partner-form">
+    <h2>Moderation queue</h2>
+    <% if(!reports.length){ %><p class="muted u-mb0">No review reports right now.</p><% } %>
+    <% reports.forEach(r=>{ %>
+    <article class="action-row">
+      <div>
+        <h3>Review report #<%= r.id %></h3>
+        <p class="small muted"><%= r.name %> · <span class="badge"><%= r.status %></span></p>
+        <p class="small"><%= r.reason %></p>
+        <% if(r.strength||r.improvement){ %><p class="small muted">Reported feedback: <%= r.strength %> / <%= r.improvement %></p><% } %>
+      </div>
+      <% if(r.status==='Open'){ %>
+      <form class="inline-form" method="post" action="/chapters/organizer/report/<%= r.id %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-ghost btn-sm" type="submit" name="action" value="dismiss">Dismiss</button>
+        <button class="btn btn-danger btn-sm" type="submit" name="action" value="revoke">Revoke review access</button>
+      </form>
+      <% } %>
+    </article>
+    <% }); %>
+  </section>
+  <% } %>
+</div></section>
+<%- include('partials/foot') %>

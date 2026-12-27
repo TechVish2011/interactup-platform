@@ -1,12 +1,22 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container">
-  <div class="eyebrow">Learning Tracks</div>
-  <h1>Prepare for a real speaking moment</h1>
-  <p class="muted">Work through a track at your own pace or build a response for an upcoming interview or debate. Progress and drafts are kept in this browser.</p>
-  <div class="grid2" id="trackList"></div>
-  <div class="gold-rule"></div>
-  <div class="grid2" id="builderList"></div>
-  <p><a href="/practice-progress">Open your practice progress →</a></p>
+<section class="page-head"><div class="container">
+  <div class="stage-head-row">
+    <div>
+      <div class="eyebrow">Learning Tracks</div>
+      <h1>Prepare for a real speaking moment</h1>
+      <p class="lead">Follow a structured track step by step, or draft an interview, pitch or debate response and take it straight into the Speaker Booth.</p>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="/practice-progress">Practice Progress <%- include('partials/icon',{name:'arrow-right'}) %></a>
+  </div>
 </div></section>
-<script src="/assets/js/learning-tracks.js?v=2"></script>
+
+<section class="section"><div class="container">
+  <div class="section-head"><div><div class="eyebrow">Guided plans</div><h2>Speaking tracks</h2></div></div>
+  <noscript><div class="alert alert-errors">Enable JavaScript to use interactive learning tracks and draft builders.</div></noscript>
+  <div class="grid3" id="trackList"></div>
+
+  <div class="section-head u-mt36"><div><div class="eyebrow">Structured templates</div><h2>Response builders</h2><p class="muted">Draft your key points once, copy them or rehearse immediately.</p></div></div>
+  <div class="grid3" id="builderList"></div>
+</div></section>
+<script src="/assets/js/learning-tracks.js?v=3"></script>
 <%- include('partials/foot') %>

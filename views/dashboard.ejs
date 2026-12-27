@@ -8,81 +8,158 @@
   var pct = nxt ? Math.round((pts-cur.at)/(nxt.at-cur.at)*100) : 100;
   var profileDone = [user.college,user.bio,user.linkedin].filter(Boolean).length;
   var profilePct = Math.round((1+profileDone)/4*100);
-  var hour = new Date().getHours(); var greet = hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
   var actions=[];
-  if(!data.booth.length) actions.push({t:'Try your first Speaker Booth session',d:'30 seconds, any topic. Takes one minute.',h:'/speaker-booth',b:'Open booth'});
-  if(!data.participations.length) actions.push({t:'Join your first initiative',d:'Circles, batches and live projects are free to join.',h:'/initiatives',b:'Browse'});
-  actions.push({t:'Check in to keep your streak alive',d:'One check-in a day earns points and builds consistency.',h:'/streak-arena',b:'Check in'});
-  if(profilePct<100) actions.push({t:'Complete your profile ('+profilePct+'%)',d:'A complete profile makes your public page stand out.',h:'#profile',b:'Edit profile'});
-  if(data.tasks.some(function(t){return !t.claim_id;})) actions.push({t:'Claim an open task',d:'Tasks reward extra recognition points.',h:'#tasks',b:'See tasks'});
+  if(!data.booth.length) actions.push({t:'Try your first Speaker Booth session',d:'30 seconds, any prompt. Takes one minute.',h:'/speaker-booth',b:'Open booth'});
+  if(!data.participations.length) actions.push({t:'Join your first initiative',d:'Fluency batches, career circles and startup rooms are free to join.',h:'/initiatives',b:'Browse'});
+  actions.push({t:'Check in to keep your streak alive',d:'One check-in a day earns +10 points and builds momentum.',h:'/streak-arena',b:'Check in'});
+  if(profilePct<100) actions.push({t:'Complete your profile ('+profilePct+'%)',d:'Add your campus, bio and LinkedIn so peers know your interests.',h:'#profile',b:'Edit profile'});
+  if(data.tasks.some(function(t){return !t.claim_id;})) actions.push({t:'Claim an open community task',d:'Tasks reward extra recognition points once verified.',h:'#tasks',b:'See tasks'});
 %>
 <aside class="sidebar" aria-label="Dashboard">
-<div class="avatar avatar-lg" aria-hidden="true"><%= (user.name||'?').charAt(0).toUpperCase() %></div>
-<h2 class="sidebar-name"><%= user.name %></h2>
-<p class="small sidebar-affiliation"><%= user.college||user.email %></p>
-<a href="/account-tools">My Account</a>
-<span class="badge"><%= cur.n %></span>
-<nav class="side-nav" aria-label="Dashboard sections">
-<a href="/dashboard" class="active">Overview</a><a href="#tasks">Tasks</a><a href="#ledger">Points history</a><a href="#profile">Profile &amp; security</a>
-<hr>
-<a href="/initiatives">Initiatives</a><a href="/speaker-booth">Speaker Booth</a><a href="/streak-arena">Streak Arena</a><a href="/community/<%= user.id %>">Public profile</a>
-</nav>
-<form method="post" action="/logout" style="margin-top:14px"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost btn-sm btn-block" type="submit">Sign out</button></form>
-</aside>
-<div>
-<section class="welcome">
-  <div>
-    <p class="eyebrow" style="margin-bottom:6px"><%= greet %></p>
-    <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:10px">Welcome back, <%= user.name.split(' ')[0] %></h1>
-    <div class="level-row"><span><b><%= cur.n %></b> · <%= pts %> pts</span><span class="muted small"><%= nxt ? (nxt.at-pts)+' pts to '+nxt.n : 'Top level reached' %></span></div>
-    <progress class="level-progress" value="<%= pct %>" max="100" aria-label="Progress to next level"><%= pct %>%</progress>
+  <div class="sidebar-top">
+    <div class="avatar avatar-lg" aria-hidden="true"><%= (user.name||'?').charAt(0).toUpperCase() %></div>
+    <div class="sidebar-top-info">
+      <h2 class="sidebar-name"><%= user.name %></h2>
+      <p class="small sidebar-affiliation"><%= user.college||user.email %></p>
+    </div>
+    <span class="badge"><%= cur.n %></span>
   </div>
-</section>
-<section class="next-actions" aria-label="Recommended next steps">
-  <h3>Your next steps</h3>
-  <% actions.slice(0,3).forEach(function(a){ %>
-  <div class="action-row"><div><strong><%= a.t %></strong><p class="muted small" style="margin:0"><%= a.d %></p></div><a class="btn btn-primary btn-sm" href="<%= a.h %>"><%= a.b %></a></div>
-  <% }); %>
-</section>
-<div class="metric-grid">
-<div class="metric"><span class="muted small">Recognition points</span><b><%= data.points %></b></div>
-<div class="metric"><span class="muted small">Streak days</span><b><%= data.streakDays %></b></div>
-<div class="metric"><span class="muted small">Initiatives joined</span><b><%= data.participations.length %></b></div>
-<div class="metric"><span class="muted small">Booth sessions</span><b><%= data.booth.length %></b></div></div>
+  <nav class="side-nav" aria-label="Dashboard sections">
+    <a href="/dashboard" class="active">Overview</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#ledger">Points history</a>
+    <a href="#profile">Profile &amp; security</a>
+    <a href="/account-tools">My Account &amp; Portfolio</a>
+    <hr>
+    <a href="/initiatives">Initiatives</a>
+    <a href="/speaker-booth">Speaker Booth</a>
+    <a href="/practice-partners">Practice Partners</a>
+    <a href="/streak-arena">Streak Arena</a>
+    <a href="/community/<%= user.id %>">Public profile</a>
+  </nav>
+  <form method="post" action="/logout" class="u-mt16"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost btn-sm btn-block" type="submit">Sign out</button></form>
+</aside>
 
-<div class="grid2">
-<section class="card"><h3>Your participation</h3>
-<% if(data.participations.length){ data.participations.forEach(function(p){ %><p style="border-bottom:1px solid var(--bg2);padding:6px 0"><a href="/initiatives/<%= p.slug %>"><%= p.title %></a> <span class="muted small">· joined <%= p.created_at %></span></p><% }); } else { %><div class="empty">No participations yet.<br><a class="btn btn-primary btn-sm" style="margin-top:8px" href="/initiatives">Browse initiatives</a></div><% } %>
-<h3 style="margin-top:22px">Available opportunities</h3>
-<% data.opportunities.forEach(function(o){ %><p><a href="/initiatives/<%= o.slug %>"><%= o.title %></a> <span class="badge silver"><%= o.status %></span></p><% }); %>
-</section>
+<div>
+  <section class="welcome">
+    <div class="eyebrow u-mb8">Member dashboard</div>
+    <h1>Welcome back, <%= user.name.split(' ')[0] %></h1>
+    <div class="level-row">
+      <span><strong><%= cur.n %></strong> · <%= pts %> pts</span>
+      <span class="muted small"><%= nxt ? (nxt.at-pts)+' pts to '+nxt.n : 'Top level reached' %></span>
+    </div>
+    <progress class="level-progress" value="<%= pct %>" max="100" aria-label="Progress to next level"><%= pct %>%</progress>
+  </section>
 
-<section class="card" id="tasks"><h3>Available tasks</h3>
-<% data.tasks.forEach(function(t){ %><div style="border-bottom:1px solid var(--bg2);padding:8px 0"><strong><%= t.title %></strong> <span class="badge"><%= t.points %> pts</span><p class="muted small"><%= t.description %></p>
-<% if(t.claim_id){ %><span class="badge dark"><%= t.status %></span><% } else { %><form method="post" action="/dashboard/tasks/<%= t.id %>/claim"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost btn-sm" type="submit">Claim task</button></form><% } %></div><% }); %>
-<% if(!data.tasks.length){ %><p class="muted small">No tasks published right now.</p><% } %>
-<h3 style="margin-top:20px">Speaker Booth history</h3>
-<% if(data.booth.length){ data.booth.forEach(function(b){ %><p class="small" style="border-bottom:1px solid var(--bg2);padding:6px 0"><%= b.topic %> — <span class="badge"><%= b.score %></span> <span class="muted"><%= b.duration_sec %>s · <%= b.created_at %></span></p><% }); } else { %><p class="muted small">No booth sessions yet. <a href="/speaker-booth">Try the booth →</a></p><% } %>
-</section></div>
+  <section class="next-actions" aria-label="Recommended next steps">
+    <h3>Your next steps</h3>
+    <% actions.slice(0,3).forEach(function(a){ %>
+    <div class="action-row">
+      <div><strong><%= a.t %></strong><p class="muted small"><%= a.d %></p></div>
+      <a class="btn btn-primary btn-sm" href="<%= a.h %>"><%= a.b %></a>
+    </div>
+    <% }); %>
+  </section>
 
-<section class="card" id="ledger" style="margin-top:22px"><h3>Points history (auditable ledger)</h3>
-<% if(data.ledger.length){ %><div class="table-wrap" style="box-shadow:none"><table style="min-width:0"><thead><tr><th>Event</th><th>Points</th><th>Date</th></tr></thead><tbody><% data.ledger.forEach(function(l){ %><tr><td><%= l.reason %></td><td><span class="badge"><%= l.points>0?'+':'' %><%= l.points %></span></td><td class="small"><%= l.created_at %></td></tr><% }); %></tbody></table></div><% } else { %><div class="empty">Points will appear here as you participate.</div><% } %>
-</section>
+  <div class="metric-grid">
+    <div class="metric"><span class="muted small">Recognition points</span><b><%= data.points %></b></div>
+    <div class="metric"><span class="muted small">Streak days</span><b><%= data.streakDays %></b></div>
+    <div class="metric"><span class="muted small">Initiatives joined</span><b><%= data.participations.length %></b></div>
+    <div class="metric"><span class="muted small">Booth sessions</span><b><%= data.booth.length %></b></div>
+  </div>
 
-<div class="grid2" style="margin-top:22px">
-<section class="card" id="profile"><h3>Edit profile</h3><form method="post" action="/dashboard/profile"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
-<div class="field"><label for="pname">Name</label><input id="pname" name="name" value="<%= user.name %>" required></div>
-<div class="field"><label for="pcollege">College / Organisation</label><input id="pcollege" name="college" value="<%= user.college||'' %>"></div>
-<div class="field"><label for="plinkedin">LinkedIn URL</label><input id="plinkedin" name="linkedin" value="<%= user.linkedin||'' %>"></div>
-<div class="field"><label for="pbio">Bio</label><textarea id="pbio" name="bio" rows="3"><%= user.bio||'' %></textarea></div>
-<button class="btn btn-dark btn-sm" type="submit">Save profile</button></form></section>
-<section class="card"><h3>Change password</h3><form method="post" action="/dashboard/password"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
-<div class="field"><label for="cur">Current password</label><input id="cur" name="current" type="password" required></div>
-<div class="field"><label for="next">New password (8+)</label><input id="next" name="next" type="password" required></div>
-<div class="field"><label for="next2">Confirm new password</label><input id="next2" name="next2" type="password" required></div>
-<button class="btn btn-dark btn-sm" type="submit">Change password</button></form>
-<h3 style="margin-top:22px">Achievements</h3>
-<% if(data.achievements.length){ data.achievements.forEach(function(a){ %><p class="small"><span class="badge"><%= a.code %></span> <%= a.title %></p><% }); } else { %><p class="muted small">Verified certificates earned at events will be listed here and can be checked publicly.</p><% } %>
-</section></div>
+  <div class="grid2">
+    <section class="card">
+      <h3>Your participation</h3>
+      <% if(data.participations.length){ %>
+      <div class="list-stack">
+        <% data.participations.forEach(function(p){ %>
+        <div class="list-row"><a href="/initiatives/<%= p.slug %>"><%= p.title %></a><span class="muted small"><%= fmtDate(p.created_at) %></span></div>
+        <% }); %>
+      </div>
+      <% } else { %>
+      <div class="empty"><p class="u-mb8">No participations yet.</p><a class="btn btn-primary btn-sm" href="/initiatives">Browse initiatives</a></div>
+      <% } %>
 
-</div></div></div></section><%- include('partials/foot') %>
+      <h3 class="u-mt22">Open initiatives</h3>
+      <div class="list-stack">
+        <% data.opportunities.forEach(function(o){ %>
+        <div class="list-row"><a href="/initiatives/<%= o.slug %>"><%= o.title %></a><span class="badge silver"><%= o.status %></span></div>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="card" id="tasks">
+      <h3>Community tasks</h3>
+      <% if(data.tasks.length){ %>
+      <div class="list-stack">
+        <% data.tasks.forEach(function(t){ %>
+        <div class="list-item">
+          <div class="u-split u-mb8"><strong><%= t.title %></strong><span class="badge amber"><%= t.points %> pts</span></div>
+          <p class="muted small u-mb8"><%= t.description %></p>
+          <% if(t.claim_id){ %><span class="badge dark"><%= t.status %></span><% } else { %><form method="post" action="/dashboard/tasks/<%= t.id %>/claim"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost btn-sm" type="submit">Claim task</button></form><% } %>
+        </div>
+        <% }); %>
+      </div>
+      <% } else { %><p class="muted small">No tasks published right now.</p><% } %>
+
+      <h3 class="u-mt22">Speaker Booth history</h3>
+      <% if(data.booth.length){ %>
+      <div class="list-stack">
+        <% data.booth.forEach(function(b){ %>
+        <div class="list-item small">
+          <div class="u-split"><span><%= b.topic %></span><span class="badge"><%= b.score %></span></div>
+          <span class="muted"><%= b.duration_sec %>s · <%= fmtDate(b.created_at) %></span>
+        </div>
+        <% }); %>
+      </div>
+      <% } else { %><p class="muted small">No saved sessions yet. <a href="/speaker-booth">Open Speaker Booth →</a></p><% } %>
+    </section>
+  </div>
+
+  <section class="card u-mt22" id="ledger">
+    <h3>Points history</h3>
+    <% if(data.ledger.length){ %>
+    <div class="table-wrap table-wrap--flat"><table class="table--compact">
+      <thead><tr><th>Activity</th><th>Points</th><th>Date</th></tr></thead>
+      <tbody><% data.ledger.forEach(function(l){ %><tr><td><%= l.reason %></td><td><span class="badge"><%= l.points>0?'+':'' %><%= l.points %></span></td><td class="small muted"><%= fmtDate(l.created_at) %></td></tr><% }); %></tbody>
+    </table></div>
+    <% } else { %><div class="empty">Points will appear here as you participate.</div><% } %>
+  </section>
+
+  <div class="grid2 u-mt22">
+    <section class="card" id="profile">
+      <h3>Edit profile</h3>
+      <form method="post" action="/dashboard/profile">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field"><label for="pname">Name</label><input id="pname" name="name" value="<%= user.name %>" required></div>
+        <div class="field"><label for="pcollege">College / Organisation</label><input id="pcollege" name="college" value="<%= user.college||'' %>"></div>
+        <div class="field"><label for="plinkedin">LinkedIn URL</label><input id="plinkedin" name="linkedin" placeholder="https://linkedin.com/in/…" value="<%= user.linkedin||'' %>"></div>
+        <div class="field"><label for="pbio">Bio</label><textarea id="pbio" name="bio" rows="3"><%= user.bio||'' %></textarea></div>
+        <button class="btn btn-primary btn-sm" type="submit">Save profile</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Change password</h3>
+      <form method="post" action="/dashboard/password">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field"><label for="cur">Current password</label><input id="cur" name="current" type="password" autocomplete="current-password" data-toggle-pass required></div>
+        <div class="field"><label for="next">New password (8+ characters)</label><input id="next" name="next" type="password" autocomplete="new-password" data-toggle-pass required></div>
+        <div class="field"><label for="next2">Confirm new password</label><input id="next2" name="next2" type="password" autocomplete="new-password" data-toggle-pass required></div>
+        <button class="btn btn-primary btn-sm" type="submit">Change password</button>
+      </form>
+
+      <h3 class="u-mt28">Verified achievements</h3>
+      <% if(data.achievements.length){ %>
+      <div class="list-stack">
+        <% data.achievements.forEach(function(a){ %>
+        <div class="list-row small"><span><%= a.title %></span><a class="badge ok" href="/certificates?code=<%= encodeURIComponent(a.code) %>"><%= a.code %></a></div>
+        <% }); %>
+      </div>
+      <% } else { %><p class="muted small u-mb0">Certificates earned at debates and cohorts will appear here with public verification links.</p><% } %>
+    </section>
+  </div>
+</div>
+</div></div></section>
+<%- include('partials/foot') %>

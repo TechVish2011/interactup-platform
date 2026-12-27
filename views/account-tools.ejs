@@ -1,20 +1,65 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container"><div class="eyebrow">Member settings</div><h1>My Account</h1>
-<div class="grid2">
-<section class="card"><h2>Opportunity shortlist</h2><% if(!shortlist.length){ %><p>No saved projects yet. <a href="/projects">Browse projects</a>.</p><% } %><ul><% shortlist.forEach(p=>{ %><li><a href="/projects/<%= p.slug %>"><%= p.title %></a></li><% }); %></ul>
-<h3>Application status</h3><% if(!applications.length){ %><p>No applications yet.</p><% } %><ul><% applications.forEach(a=>{ %><li><%= a.title %> · <span class="badge"><%= a.status %></span></li><% }); %></ul></section>
-<section class="card"><h2>Public verified portfolio</h2><p>Completed projects are private until you publish them here.</p>
-<% if(portfolio.some(p=>p.visible)){ %><p><a href="/portfolio/<%= user.id %>">View your public portfolio →</a></p><% } %>
-<% if(!portfolio.length){ %><p>Verified work appears after an accepted project is marked completed.</p><% } %>
-<% portfolio.forEach(p=>{ %><div class="action-row"><strong><%= p.title %></strong><form method="post" action="/account-tools/portfolio"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="item" value="<%= p.id %>"><button class="btn btn-ghost btn-sm" type="submit" name="action" value="<%= p.visible?'hide':'publish' %>"><%= p.visible?'Hide':'Publish' %></button></form></div><% }); %>
-</section>
-<section class="card"><h2>In-app reminders</h2><p>Reminders appear here. No email or push notifications.</p><form method="post" action="/account-tools/reminders"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
-<label><input class="track-check" type="checkbox" name="event_reminders" <%= settings.event_reminders?'checked':'' %>> Upcoming events I reserved</label>
-<label><input class="track-check" type="checkbox" name="practice_reminders" <%= settings.practice_reminders?'checked':'' %>> Remind me after a week without a saved rehearsal</label>
-<button class="btn btn-primary" type="submit">Save preferences</button></form>
-<% if(practiceReminder){ %><p><a href="/speaker-booth">It’s been a week since your last saved rehearsal. Try a short practice.</a></p><% } %>
-<ul><% events.forEach(e=>{ %><li><%= e.title %> · <%= new Date(e.starts_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}) %> IST</li><% }); %></ul></section>
-<section class="card"><h2>Account data</h2><p>Download your server-stored account and activity data. Browser-local practice drafts have a separate export in <a href="/practice-progress">Practice Progress</a>.</p><a class="btn btn-ghost" href="/account-tools/export">Download account data (.json)</a>
-<% if(user.role!=='admin'){ %><details class="partner-form"><summary>Delete my account</summary><p>This permanently deletes your InteractUp member account, saved rehearsals and associated activity. It does not remove browser-local drafts or messages already received through the contact form.</p>
-<form method="post" action="/account-tools/delete"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><div class="field"><label for="deletePassword">Current password</label><input id="deletePassword" type="password" name="password" autocomplete="current-password" required></div><div class="field"><label for="deleteConfirm">Type DELETE to confirm</label><input id="deleteConfirm" name="confirm" pattern="DELETE" autocomplete="off" required></div><button type="submit" class="btn btn-dark">Permanently delete my account</button></form></details><% } %>
-</section></div></div></section><%- include('partials/foot') %>
+<section class="page-head"><div class="container">
+  <a class="back-link" href="/dashboard"><%- include('partials/icon',{name:'arrow-left'}) %> Member dashboard</a>
+  <div class="eyebrow">Member settings</div>
+  <h1>My Account</h1>
+  <p class="lead">Manage your project shortlist, public verified portfolio, in-app reminders and personal data export.</p>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="grid2">
+    <section class="card">
+      <h2>Opportunity shortlist</h2>
+      <% if(!shortlist.length){ %><p class="muted small">No saved projects yet. <a href="/projects">Browse live projects →</a></p><% } else { %>
+      <ul class="clean-list"><% shortlist.forEach(p=>{ %><li><a href="/projects/<%= p.slug %>"><%= p.title %></a></li><% }); %></ul>
+      <% } %>
+      <h3 class="u-mt22">Application status</h3>
+      <% if(!applications.length){ %><p class="muted small u-mb0">No project applications yet.</p><% } else { %>
+      <ul class="clean-list"><% applications.forEach(a=>{ %><li><span><%= a.title %></span><span class="badge"><%= a.status %></span></li><% }); %></ul>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <h2>Public verified portfolio</h2>
+      <p class="muted small">Completed projects stay private until you choose to publish them on your public portfolio page.</p>
+      <% if(portfolio.some(p=>p.visible)){ %><p><a class="card-link" href="/portfolio/<%= user.id %>">View your public portfolio <%- include('partials/icon',{name:'arrow-right'}) %></a></p><% } %>
+      <% if(!portfolio.length){ %><div class="empty"><p class="u-mb0">Verified work appears here after an accepted live project is marked completed.</p></div><% } %>
+      <% portfolio.forEach(p=>{ %><div class="action-row"><strong><%= p.title %></strong><form method="post" action="/account-tools/portfolio"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="item" value="<%= p.id %>"><button class="btn btn-ghost btn-sm" type="submit" name="action" value="<%= p.visible?'hide':'publish' %>"><%= p.visible?'Hide':'Publish' %></button></form></div><% }); %>
+    </section>
+
+    <section class="card">
+      <h2>In-app reminders</h2>
+      <p class="muted small">Shown right here when you sign in — no spam emails or push alerts.</p>
+      <form method="post" action="/account-tools/reminders">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field"><label class="check"><input class="track-check" type="checkbox" name="event_reminders" <%= settings.event_reminders?'checked':'' %>> Upcoming chapter events I reserved</label></div>
+        <div class="field"><label class="check"><input class="track-check" type="checkbox" name="practice_reminders" <%= settings.practice_reminders?'checked':'' %>> Remind me after a week without a saved rehearsal</label></div>
+        <button class="btn btn-primary btn-sm" type="submit">Save preferences</button>
+      </form>
+      <% if(practiceReminder){ %><div class="alert alert-success u-mt16 u-mb0"><a href="/speaker-booth">It’s been a week since your last saved rehearsal — try a quick 30-second prompt.</a></div><% } %>
+      <% if(events.length){ %>
+      <ul class="clean-list u-mt16"><% events.forEach(e=>{ %><li><strong><%= e.title %></strong><span class="small muted"><%= new Date(e.starts_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}) %> IST</span></li><% }); %></ul>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <h2>Account data</h2>
+      <p class="muted small">Download all account and activity records stored on InteractUp. Browser-local drafts have their own export in <a href="/practice-progress">Practice Progress</a>.</p>
+      <a class="btn btn-ghost btn-sm" href="/account-tools/export"><%- include('partials/icon',{name:'download'}) %> Download account data (.json)</a>
+
+      <% if(user.role!=='admin'){ %>
+      <details class="disclosure disclosure-danger">
+        <summary><span>Delete my account</span></summary>
+        <p class="small muted">This permanently deletes your InteractUp account, saved rehearsals and associated activity. Browser-local drafts remain in your browser until cleared.</p>
+        <form method="post" action="/account-tools/delete">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="field"><label for="deletePassword">Current password</label><input id="deletePassword" type="password" name="password" autocomplete="current-password" data-toggle-pass required></div>
+          <div class="field"><label for="deleteConfirm">Type DELETE to confirm</label><input id="deleteConfirm" name="confirm" pattern="DELETE" autocomplete="off" required></div>
+          <button type="submit" class="btn btn-danger btn-sm">Permanently delete my account</button>
+        </form>
+      </details>
+      <% } %>
+    </section>
+  </div>
+</div></section>
+<%- include('partials/foot') %>

@@ -1,10 +1,26 @@
 <%- include('../partials/head') %>
-<section class="section"><div class="container"><div class="form-card" style="max-width:640px">
-<a href="/admin" class="small">← Admin dashboard</a><h1 style="margin-top:12px"><%= title %></h1>
-<form method="post" action="/admin/<%= table %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
-<% cfg.fields.forEach(function(f){ %>
-<div class="field"><label for="f-<%= f %>"><%= f[0].toUpperCase()+f.slice(1) %><%= f==='title'||f.endsWith('title')?' *':'' %></label>
-<% if(f==='summary'||f==='description'||f==='body'){ %><textarea id="f-<%= f %>" name="<%= f %>" rows="4" <%= f==='title'?'required':'' %>></textarea><% } else { %><input id="f-<%= f %>" name="<%= f %>" <%= f==='title'?'required':'' %>><% } %></div>
-<% }); %>
-<button class="btn btn-primary btn-block" type="submit">Publish</button></form>
-</div></div></section><%- include('../partials/foot') %>
+<section class="page-head"><div class="container container--narrow">
+  <a class="back-link" href="/admin"><%- include('../partials/icon',{name:'arrow-left'}) %> Admin dashboard</a>
+  <div class="eyebrow">Content studio</div>
+  <h1><%= title %></h1>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="form-card form-card--wide">
+    <form method="post" action="/admin/<%= table %>">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <% cfg.fields.forEach(function(f){ %>
+      <div class="field">
+        <label for="f-<%= f %>"><%= f[0].toUpperCase()+f.slice(1) %><%= f==='title'?' *':'' %></label>
+        <% if(f==='summary'||f==='description'||f==='body'){ %>
+          <textarea id="f-<%= f %>" name="<%= f %>" rows="4"></textarea>
+        <% } else { %>
+          <input id="f-<%= f %>" name="<%= f %>" <%= f==='title'?'required':'' %>>
+        <% } %>
+      </div>
+      <% }); %>
+      <button class="btn btn-primary btn-block" type="submit">Publish</button>
+    </form>
+  </div>
+</div></section>
+<%- include('../partials/foot') %>

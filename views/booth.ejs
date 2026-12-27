@@ -1,59 +1,97 @@
 <%- include('partials/head') %>
-<section class="section"><div class="container" style="max-width:820px">
-<div class="eyebrow">Speaking practice</div><h1>Speaker Booth</h1>
-<p><a href="/practice-lab">Prepare in the Practice Lab first →</a></p>
-<p class="muted">Try a spontaneous topic or bring a drill from the Practice Lab. Choose how long to speak, then save your session to your dashboard if you’re signed in.</p>
-<div class="card" style="margin-top:22px;text-align:center">
-<div class="booth-settings" style="text-align:left">
-<div><label for="boothDuration">Speaking time</label><select id="boothDuration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option></select></div>
-<div><label for="boothPrep">Silent preparation</label><select id="boothPrep"><option value="0">No countdown</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option></select></div>
-</div>
-<p><label class="check"><input type="checkbox" id="boothRecord"> Record audio for local playback</label></p>
-<audio id="boothPlayback" controls hidden></audio><p class="small muted" id="boothAudioStatus" role="status"></p>
-<p class="small muted" id="boothStatus" role="status">Microphone ready. Click Start Challenge to begin.</p>
-<p class="small" style="margin-bottom:4px"><strong>Your impromptu topic:</strong></p>
-<h2 id="boothTopic" style="font-size:1.3rem">Click Start Challenge to generate a topic…</h2>
-<div class="timer-face" id="boothTime" role="timer" aria-label="Speaking time remaining">30s</div>
-<div class="booth-controls">
-<button class="btn btn-primary" id="boothStart" type="button">▶ Start Challenge</button>
-<button class="btn btn-ghost" id="boothPause" type="button">Pause</button>
-<button class="btn btn-ghost" id="boothReset" type="button">Reset</button>
-</div>
-<label for="boothTranscript">Live speech transcript <span class="muted">(auto-filled where the browser supports speech recognition; you may also type here)</span></label>
-<div class="transcript" id="boothTranscript" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Speech transcript">Listening for your speech… Start talking on your topic!</div>
-<p class="small muted">Keyboard: <kbd>Alt</kbd> + <kbd>S</kbd> starts, <kbd>Alt</kbd> + <kbd>P</kbd> pauses or resumes, and <kbd>Alt</kbd> + <kbd>R</kbd> resets when focus is outside the form fields.</p>
-</div>
-<details class="card" id="takeReview">
-  <summary><strong>Review your rehearsal</strong></summary>
-  <p id="takeMetrics" role="status">Complete a timed rehearsal to see feedback.</p>
-  <h3>Repeated fillers</h3><p id="takeFillers"></p>
-  <fieldset><legend>Self-assessment</legend>
-    <label for="takeClarity">Clarity</label><select id="takeClarity"><option value="">Choose a rating</option><option>Needs work</option><option>Getting there</option><option>Strong</option></select>
-    <label for="takeStructure">Structure</label><select id="takeStructure"><option value="">Choose a rating</option><option>Needs work</option><option>Getting there</option><option>Strong</option></select>
-    <label for="takeDelivery">Delivery</label><select id="takeDelivery"><option value="">Choose a rating</option><option>Needs work</option><option>Getting there</option><option>Strong</option></select>
-  </fieldset>
-  <label for="takeNote">What will you try differently next time?</label><textarea id="takeNote" rows="3" maxlength="1000"></textarea>
-  <button type="button" class="btn btn-primary" id="saveTake" disabled>Save take to this browser</button>
-  <p class="small muted" id="takeStatus" role="status"></p>
-  <h3>Compare two saved takes</h3>
-  <div class="grid2">
-    <div><label for="takeA">First take</label><select id="takeA"></select><p id="takeDetailsA"></p></div>
-    <div><label for="takeB">Second take</label><select id="takeB"></select><p id="takeDetailsB"></p></div>
+<section class="stage-head stage-head--mic"><div class="container container--narrow">
+  <div class="stage-head-row">
+    <div>
+      <div class="eyebrow">Speaking studio</div>
+      <h1>Speaker Booth</h1>
+      <p class="lead">Draw a spontaneous prompt or rehearse a drill from the Practice Lab, track your pacing and save your strongest takes.</p>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="/practice-lab">Prepare in Practice Lab <%- include('partials/icon',{name:'arrow-right'}) %></a>
   </div>
-  <button type="button" class="btn btn-ghost" id="clearTakes">Clear local take history</button>
-</details>
-<% if(locals.user){ %>
-<form method="post" action="/api/booth/session" style="margin-top:18px" class="card">
-<input type="hidden" name="_csrf" value="<%= csrfToken %>">
-<input type="hidden" name="topic" id="boothTopicInput"><input type="hidden" name="duration" id="boothDurationInput">
-<input type="hidden" name="transcript" id="boothTranscriptInput">
-<p class="small muted">Saving stores topic, duration, transcript and a server-computed fluency score against your account.</p>
-<button class="btn btn-dark btn-block" type="submit">Save my booth session</button>
-</form>
-<% } else { %>
-<div class="empty" style="margin-top:18px"><h3>Save your progress</h3><p>Sign in to persist booth sessions and earn recognition for consistent practice.</p><a class="btn btn-primary btn-sm" href="/login">Sign in</a> <a class="btn btn-ghost btn-sm" href="/register">Join free</a></div>
-<% } %>
 </div></section>
-<script src="/assets/js/booth.js?v=3"></script>
-<script src="/assets/js/take-review.js"></script>
+
+<section class="section"><div class="container container--narrow">
+  <div class="booth-console" id="boothConsole">
+    <div class="booth-settings">
+      <div class="field u-mb0"><label for="boothDuration">Speaking time</label><select id="boothDuration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option></select></div>
+      <div class="field u-mb0"><label for="boothPrep">Silent preparation</label><select id="boothPrep"><option value="0">No countdown</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option></select></div>
+    </div>
+    <div class="booth-opt">
+      <label class="check"><input type="checkbox" id="boothRecord"> Record audio locally for playback</label>
+      <span class="small muted" id="boothAudioStatus" role="status"></span>
+    </div>
+    <audio id="boothPlayback" class="booth-audio" controls hidden></audio>
+
+    <div class="booth-stage">
+      <div class="booth-status-pill"><span class="live-dot" aria-hidden="true"></span><span id="boothStatus" role="status">Studio ready. Click Start Challenge to begin.</span></div>
+      <p class="booth-prompt-label">Your impromptu topic</p>
+      <h2 id="boothTopic">Click Start Challenge to draw an impromptu prompt.</h2>
+      <div class="booth-ring-wrap">
+        <svg class="booth-ring" viewBox="0 0 168 168" aria-hidden="true">
+          <defs><linearGradient id="boothGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B69CFF"/><stop offset="100%" stop-color="#FF9A4D"/></linearGradient></defs>
+          <circle class="booth-ring-bg" cx="84" cy="84" r="76"/>
+          <circle class="booth-ring-fg" id="boothRingFg" cx="84" cy="84" r="76"/>
+        </svg>
+        <div class="timer-face" id="boothTime" role="timer" aria-label="Speaking time remaining">30s</div>
+      </div>
+      <div class="booth-controls">
+        <button class="btn btn-primary" id="boothStart" type="button"><%- include('partials/icon',{name:'play'}) %> Start Challenge</button>
+        <button class="btn btn-ghost" id="boothPause" type="button">Pause</button>
+        <button class="btn btn-ghost" id="boothReset" type="button"><%- include('partials/icon',{name:'reset'}) %> Reset</button>
+      </div>
+    </div>
+
+    <div class="transcript-head">
+      <label for="boothTranscript" class="u-mb0">Live speech transcript</label>
+      <span class="small muted">Auto-filled where supported, or type directly</span>
+    </div>
+    <div class="transcript" id="boothTranscript" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Speech transcript" data-placeholder="Your live transcript will appear here — or type your response after speaking."></div>
+    <p class="booth-keys">Shortcuts: <kbd>Alt</kbd>+<kbd>S</kbd> start · <kbd>Alt</kbd>+<kbd>P</kbd> pause/resume · <kbd>Alt</kbd>+<kbd>R</kbd> reset</p>
+  </div>
+
+  <details class="card" id="takeReview">
+    <summary><span>Review your rehearsal</span><span class="badge ok take-ready-badge">Feedback ready</span></summary>
+    <p id="takeMetrics" class="lead u-mb16" role="status">Complete a timed rehearsal to see pacing and filler feedback.</p>
+    <h3>Repeated fillers</h3>
+    <p id="takeFillers" class="take-box"></p>
+    <fieldset><legend>Self-assessment</legend>
+      <div class="grid3">
+        <div class="field"><label for="takeClarity">Clarity</label><select id="takeClarity"><option value="">Choose a rating</option><option>Needs work</option><option>Getting there</option><option>Strong</option></select></div>
+        <div class="field"><label for="takeStructure">Structure</label><select id="takeStructure"><option value="">Choose a rating</option><option>Needs work</option><option>Getting there</option><option>Strong</option></select></div>
+        <div class="field"><label for="takeDelivery">Delivery</label><select id="takeDelivery"><option value="">Choose a rating</option><option>Needs work</option><option>Getting there</option><option>Strong</option></select></div>
+      </div>
+    </fieldset>
+    <div class="field"><label for="takeNote">What will you try differently next time?</label><textarea id="takeNote" rows="3" maxlength="1000" placeholder="e.g. Pause before my main example and slow down the closing line."></textarea></div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="saveTake" disabled>Save take to this browser</button>
+      <span class="small muted" id="takeStatus" role="status"></span>
+    </div>
+    <h3 class="u-mt28">Compare two saved takes</h3>
+    <div class="grid2">
+      <div class="field"><label for="takeA">First take</label><select id="takeA"></select><p id="takeDetailsA" class="take-box"></p></div>
+      <div class="field"><label for="takeB">Second take</label><select id="takeB"></select><p id="takeDetailsB" class="take-box"></p></div>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm u-mt12" id="clearTakes">Clear local take history</button>
+  </details>
+
+  <% if(locals.user){ %>
+  <form method="post" action="/api/booth/session" class="card partner-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="topic" id="boothTopicInput"><input type="hidden" name="duration" id="boothDurationInput">
+    <input type="hidden" name="transcript" id="boothTranscriptInput">
+    <div class="u-split">
+      <div><h3 class="u-mb0">Save to your dashboard</h3><p class="small muted u-mb0">Stores your topic, duration, transcript and fluency score on your member profile.</p></div>
+      <button class="btn btn-primary" type="submit">Save my booth session</button>
+    </div>
+  </form>
+  <% } else { %>
+  <div class="empty partner-form">
+    <h3>Keep a record of your speaking progress</h3>
+    <p>Sign in to save Speaker Booth sessions to your dashboard and invite practice partners for private feedback.</p>
+    <a class="btn btn-primary btn-sm" href="/login">Sign in</a> <a class="btn btn-ghost btn-sm" href="/register">Join free</a>
+  </div>
+  <% } %>
+</div></section>
+<script src="/assets/js/booth.js?v=4"></script>
+<script src="/assets/js/take-review.js?v=2"></script>
 <%- include('partials/foot') %>

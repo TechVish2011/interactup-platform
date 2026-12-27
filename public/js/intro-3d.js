@@ -21,16 +21,21 @@ function boot() {
   // ---------- page chrome: skip button + header takeover ----------
   function chrome() {
     const r = intro.getBoundingClientRect();
-    const inside = !isStatic && r.bottom > innerHeight * .12;
-    skip && skip.classList.toggle('is-hidden', !inside);
-    root.classList.toggle('intro-on', inside);
+    const showHeaderHide = !isStatic && r.bottom > innerHeight * .62;
+    const showSkip = !isStatic && r.bottom > innerHeight * .96;
+    skip && skip.classList.toggle('is-hidden', !showSkip);
+    root.classList.toggle('intro-on', showHeaderHide);
   }
-  skip && skip.addEventListener('click', e => {
-    if (!site) return;
-    e.preventDefault();
-    site.scrollIntoView({ behavior: 'auto' });
-    site.focus({ preventScroll: true });
-    history.replaceState(null, '', '#site');
+  document.querySelectorAll('.intro__skip, .intro [data-skip]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      if (!site) return;
+      e.preventDefault();
+      const hdrH = document.querySelector('.site-header')?.offsetHeight || 0;
+      window.scrollTo({ top: Math.max(0, site.getBoundingClientRect().top + window.scrollY - hdrH), behavior: 'instant' });
+      site.focus({ preventScroll: true });
+      history.replaceState(null, '', '#site');
+      chrome();
+    });
   });
 
   let renderer = null;
@@ -411,7 +416,7 @@ function boot() {
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
-  const fadeColor = () => { if (fade && site) fade.style.background = getComputedStyle(site).backgroundColor; };
+  const fadeColor = () => { if (fade) fade.style.background = '#0b091d'; };
 
   // ---------- loop ----------
   let target = 0, current = 0, visible = true, running = false, last = performance.now(), mx = 0, my = 0, smx = 0, smy = 0;
